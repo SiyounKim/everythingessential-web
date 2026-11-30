@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Everything Essential — Intelligent systems for essential daily decisions</title>
 <meta name="description" content="Everything Essential builds calm, intelligent software for the essential decisions of daily life — starting with Friddy, an AI assistant that helps households cut food waste, plan meals, and shop smarter.">
 <link rel="canonical" href="https://everythingessential-web.vercel.app/">
@@ -20,1599 +20,951 @@
 <meta name="twitter:title" content="Everything Essential — Intelligent systems for essential daily decisions">
 <meta name="twitter:description" content="Everything Essential builds calm, intelligent software for the essential decisions of daily life — starting with Friddy, an AI assistant that helps households cut food waste, plan meals, and shop smarter.">
 <meta name="twitter:image" content="https://everythingessential-web.vercel.app/design/images/brand/og-cover.png">
-<meta name="apple-itunes-app" content="app-id=6768114689">
-<meta name="theme-color" content="#274490">
+<meta name="theme-color" content="#EEE8DD">
 <link rel="icon" type="image/png" href="/design/images/brand/everything-essential-logo-white.png">
 <link rel="apple-touch-icon" href="/design/images/brand/everything-essential-logo-white.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/design/images/product/friddy-room.png">
+<script>document.documentElement.classList.add('js');</script>
 <style>
 /* ===========================================================
-   Everything Essential — design system
-   Shared tokens; palette shifts per brand.
+   Everything Essential — home
+   Calm, centered, large type; rounded sheets; one dark act.
    =========================================================== */
 :root {
-  /* Everything Essential palette */
-  --ee-navy: #274490;
-  --ee-blue-gray: #7A8FA8;
-  --ee-baby-blue: #C7E3F5;
-  --ee-cream: #F7F1E8;
-  --ee-offwhite: #FBFAF6;
+  /* Neutrals */
+  --ink: #0B0B0C;
+  --ink-soft: #3A3A3C;
+  --mute: #6E6E73;
+  --line: rgba(0,0,0,.08);
+  --paper: #FFFFFF;
+  --mist: #F4F4F6;
+  --tile: #1C1C1E;
 
-  /* Friddy palette */
-  --fr-green: #003B2F;
-  --fr-sage: #8A9A8B;
-  --fr-cream: #F7F1E8;
-  --fr-offwhite: #FBFAF6;
-  --fr-papaya: #F59E5B;
+  /* Everything Essential */
+  --navy: #274490;
+  --blue: #2F62D8;
+  --baby: #C7E3F5;
+  --cream: #F7F1E8;
+  --hero: #EEE8DD;
 
-  /* Text */
-  --t-main: #1C1C1C;
-  --t-soft: #3A3A3A;
-  --t-secondary: #7A8FA8;
-  --t-on-dark: #FBFAF6;
+  /* Friddy */
+  --green: #003B2F;
+  --sage: #8A9A8B;
+  --papaya: #F59E5B;
 
-  /* System (per-brand override below) */
-  --bg: var(--ee-offwhite);
-  --bg-warm: var(--ee-cream);
-  --primary: var(--ee-navy);
-  --secondary: var(--ee-blue-gray);
-  --support: var(--ee-baby-blue);
-  --heading: var(--ee-navy);
-  --accent: var(--ee-navy);
-  --border: rgba(28,28,28,0.08);
-  --card: #FFFFFF;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Segoe UI", system-ui, sans-serif;
 
-  /* Shape & rhythm */
-  --r-sm: 8px;
-  --r-md: 14px;
-  --r-lg: 20px;
-  --r-pill: 999px;
-  --max: 1240px;
-  --gutter: clamp(20px, 4vw, 56px);
+  --ease: cubic-bezier(.22,1,.36,1);
+  --ease-sheet: cubic-bezier(.32,.72,0,1);
 
-  /* Type */
-  --sans: "Manrope", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --mono: "JetBrains Mono", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-
-[data-brand="friddy"] {
-  --bg: var(--fr-offwhite);
-  --bg-warm: var(--fr-cream);
-  --primary: var(--fr-green);
-  --secondary: var(--fr-sage);
-  --support: var(--fr-papaya);
-  --heading: var(--fr-green);
-  --accent: var(--fr-papaya);
-  --border: rgba(0,59,47,0.10);
+  --gutter: clamp(20px, 4vw, 48px);
+  --max: 980px;
+  --max-wide: 1200px;
+  --inset: clamp(8px, 1.6vw, 24px);
+  --r-sheet: clamp(32px, 5vw, 72px);
+  --nav-h: 76px;
 }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
-  font-family: var(--sans);
-  color: var(--t-main);
-  background: var(--bg);
-  font-size: 16px;
-  line-height: 1.55;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 17px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  transition: background-color .4s ease;
+  overflow-x: clip;
 }
-
-/* Typography scale */
-.eyebrow {
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--secondary);
-}
-h1, h2, h3, h4 { color: var(--heading); margin: 0; letter-spacing: -0.02em; }
-h1 { font-size: clamp(40px, 5.6vw, 76px); font-weight: 700; line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
-h2 { font-size: clamp(30px, 3.6vw, 48px); font-weight: 600; line-height: 1.1; text-wrap: balance; }
-h3 { font-size: clamp(20px, 1.6vw, 24px); font-weight: 600; line-height: 1.25; }
-h4 { font-size: 16px; font-weight: 600; line-height: 1.3; }
-p { margin: 0; color: var(--t-soft); text-wrap: pretty; }
-.lead { font-size: clamp(18px, 1.45vw, 22px); line-height: 1.5; color: var(--t-soft); max-width: 60ch; }
-
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-weight: 500; text-wrap: balance; }
+h1 strong, h2 strong { font-weight: 700; }
+p { text-wrap: pretty; }
 a { color: inherit; text-decoration: none; }
-
-/* Layout */
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 8px; }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-section { padding: clamp(72px, 9vw, 128px) 0; }
-.section-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 56px; align-items: end; margin-bottom: 56px; }
-.section-head .col-title { display: flex; flex-direction: column; gap: 16px; }
-@media (max-width: 880px) { .section-head { grid-template-columns: 1fr; gap: 24px; margin-bottom: 40px; } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.anchor { position: relative; top: calc(-1 * var(--nav-h)); display: block; height: 0; }
+
+/* Pills */
+.pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 48px; padding: 0 22px;
+  border-radius: 999px; border: 1px solid transparent;
+  font-size: 16px; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap;
+  background: var(--ink); color: #fff;
+  transition: transform .35s var(--ease), background-color .3s, color .3s, border-color .3s;
+}
+.pill:hover { transform: scale(1.03); }
+.pill:active { transform: scale(.98); }
+.pill-light { background: #fff; color: var(--ink); }
+.pill-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.35); }
+.pill-ghost:hover { border-color: rgba(255,255,255,.7); }
+
+/* Reveal on scroll (only when JS runs) */
+.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease), transform 1.1s var(--ease); transition-delay: var(--d, 0s); }
+.js .reveal.in { opacity: 1; transform: none; }
 
 /* ===========================================================
-   Top bar
+   Nav
    =========================================================== */
-.topbar {
-  position: sticky; top: 0; z-index: 50;
-  backdrop-filter: saturate(140%) blur(14px);
-  -webkit-backdrop-filter: saturate(140%) blur(14px);
-  background: color-mix(in oklab, var(--bg) 78%, transparent);
-  border-bottom: 1px solid var(--border);
-  transition: background-color .4s ease, border-color .4s ease;
+.nav {
+  position: fixed; inset: 0 0 auto; z-index: 100;
+  height: var(--nav-h);
+  color: var(--ink);
+  transition: color .4s ease;
 }
-.topbar-inner {
-  display: flex; align-items: center; justify-content: space-between;
-  height: 68px;
-}
-.logo {
-  display: inline-flex; align-items: center; gap: 10px;
-  font-weight: 700; font-size: 17px; letter-spacing: -0.01em; color: var(--heading);
-}
-.logo-mark {
-  width: 26px; height: 26px;
-  display: inline-block;
-  object-fit: contain;
-  background: transparent;
-  flex-shrink: 0;
-}
-.logo .small { font-weight: 500; color: var(--secondary); }
-
-/* Brand toggle (tabs) */
-.brand-toggle {
-  display: inline-flex; padding: 4px; gap: 2px;
-  background: color-mix(in oklab, var(--bg-warm) 90%, transparent);
-  border: 1px solid var(--border);
-  border-radius: var(--r-pill);
-}
-.brand-toggle button {
-  appearance: none; background: transparent; border: 0; cursor: pointer;
-  font: 500 13px/1 var(--sans); color: var(--t-soft);
-  padding: 9px 16px; border-radius: var(--r-pill);
-  display: inline-flex; align-items: center; gap: 8px;
-  white-space: nowrap;
-  transition: background-color .25s, color .25s;
-}
-.brand-toggle button[aria-selected="true"] {
-  background: var(--card); color: var(--heading);
-  box-shadow: 0 1px 2px rgba(28,28,28,.06), 0 0 0 1px var(--border);
-}
-.brand-toggle .dot {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: var(--ee-navy);
-}
-.brand-toggle button[data-brand="friddy"] .dot { background: var(--fr-green); }
-
-.nav-links { display: inline-flex; gap: 28px; align-items: center; }
-.nav-links a { font-size: 14px; color: var(--t-soft); font-weight: 500; white-space: nowrap; }
-.nav-links a:hover { color: var(--heading); }
-
-/* Hamburger + mobile nav */
-.menu-toggle {
-  display: none;
-  appearance: none; background: transparent; border: 1px solid var(--border);
-  cursor: pointer; width: 42px; height: 42px; border-radius: 10px;
-  align-items: center; justify-content: center; color: var(--heading);
-  flex-shrink: 0;
-}
-.menu-toggle svg { width: 22px; height: 22px; }
-.mobile-nav {
-  display: none;
-  position: absolute; top: 100%; left: 0; right: 0;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
-  padding: 10px var(--gutter) 22px;
-  flex-direction: column; gap: 2px;
-  box-shadow: 0 26px 44px -30px rgba(0,0,0,0.28);
-  max-height: calc(100vh - 68px); overflow-y: auto;
-}
-.topbar.menu-open .mobile-nav { display: flex; }
-.mobile-nav > a, .mobile-nav > button.linklike {
-  padding: 15px 4px; font-size: 16px; font-weight: 500; color: var(--t-soft);
-  border-bottom: 1px solid var(--border);
-  background: none; border-left: 0; border-right: 0; border-top: 0;
-  text-align: left; cursor: pointer; font-family: var(--sans);
-}
-.mobile-nav > a:hover, .mobile-nav > button.linklike:hover { color: var(--heading); }
-.mobile-nav .brand-row { display: flex; gap: 8px; margin-top: 16px; }
-.mobile-nav .brand-row button {
-  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  border: 1px solid var(--border); border-radius: var(--r-pill);
-  padding: 11px; font: 500 13px/1 var(--sans); color: var(--heading);
-  background: var(--card); cursor: pointer;
-}
-.mobile-nav .brand-row button[aria-selected="true"] { box-shadow: 0 0 0 1.5px var(--primary); }
-.mobile-nav .brand-row button .dot { width: 8px; height: 8px; border-radius: 50%; }
-.mobile-nav .menu-cta { margin-top: 14px; justify-content: center; }
-
-@media (max-width: 1000px) {
-  .nav-links { display: none; }
-  .brand-toggle { display: none; }
-  .menu-toggle { display: inline-flex; }
-}
-
-/* Buttons */
-.btn {
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 12px 18px;
-  font: 500 14px/1 var(--sans);
-  border-radius: 10px;
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: transform .15s ease, background-color .2s, color .2s, border-color .2s;
-}
-.btn:hover { transform: translateY(-1px); }
-.btn-primary { background: var(--primary); color: var(--t-on-dark); }
-.btn-primary:hover { background: color-mix(in oklab, var(--primary) 88%, black); }
-.btn-secondary {
-  background: var(--bg);
-  color: var(--primary);
-  border-color: var(--primary);
-}
-.btn-secondary:hover { background: var(--bg-warm); }
-[data-brand="friddy"] .btn-primary { background: var(--fr-papaya); color: var(--fr-green); }
-[data-brand="friddy"] .btn-primary:hover { background: color-mix(in oklab, var(--fr-papaya) 90%, black); }
-.btn .arrow { width: 14px; height: 14px; }
-
-/* Cards */
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  padding: 28px;
-}
-
-/* ===========================================================
-   View switching
-   =========================================================== */
-.view { display: none; }
-.view[data-active="true"] { display: block; animation: fade .35s ease both; }
-@keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-
-/* ===========================================================
-   EE — Hero
-   =========================================================== */
-.ee-hero { padding-top: clamp(56px, 7vw, 88px); padding-bottom: clamp(72px, 9vw, 120px); }
-.ee-hero .grid {
-  display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px; align-items: center;
-}
-@media (max-width: 980px) { .ee-hero .grid { grid-template-columns: 1fr; gap: 40px; } }
-.ee-hero h1 .accent { color: var(--ee-blue-gray); }
-.ee-hero .meta { display: flex; gap: 12px; align-items: center; margin-bottom: 20px; }
-.ee-hero .meta .pill {
-  font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
-  padding: 6px 10px; border-radius: var(--r-pill);
-  background: var(--ee-baby-blue); color: var(--ee-navy);
-}
-.ee-hero .lead { margin-top: 24px; }
-.ee-hero .cta-row { display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
-
-/* Right-side hero illustration: layered abstract system diagram */
-.ee-diagram {
-  position: relative;
-  aspect-ratio: 1 / 1.05;
-  background: var(--ee-cream);
-  border-radius: var(--r-lg);
-  border: 1px solid var(--border);
-  padding: 28px;
-  overflow: hidden;
-}
-.ee-diagram::before {
-  content: ""; position: absolute; inset: 0;
-  background:
-    radial-gradient(circle at 80% 10%, color-mix(in oklab, var(--ee-baby-blue) 60%, transparent), transparent 55%),
-    radial-gradient(circle at 10% 90%, color-mix(in oklab, var(--ee-navy) 8%, transparent), transparent 55%);
+.nav::before {
+  content: ""; position: absolute; inset: 0 0 -28px;
   pointer-events: none;
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  background: linear-gradient(to bottom, rgba(255,255,255,.55), rgba(255,255,255,0));
+  -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent);
+  mask-image: linear-gradient(to bottom, #000 50%, transparent);
+  opacity: 0; transition: opacity .4s ease, background .4s ease;
 }
-.ee-diagram .node {
-  position: absolute; background: #fff;
-  border: 1px solid var(--border); border-radius: 12px;
-  padding: 12px 14px; font-size: 13px; font-weight: 500; color: var(--ee-navy);
-  display: inline-flex; align-items: center; gap: 8px;
-  box-shadow: 0 6px 24px -12px rgba(39,68,144,0.25);
+.nav.scrolled::before, .nav.menu-open::before { opacity: 1; }
+.nav.on-dark { color: #fff; }
+.nav.on-dark::before { background: linear-gradient(to bottom, rgba(0,0,0,.5), rgba(0,0,0,0)); }
+.nav-inner {
+  position: relative; height: 100%;
+  max-width: var(--max-wide); margin: 0 auto; padding: 0 var(--gutter);
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
 }
-.ee-diagram .node .dot { width:8px; height:8px; border-radius: 50%; background: var(--ee-navy); }
-.ee-diagram .node.sub { color: var(--ee-blue-gray); }
-.ee-diagram .node.sub .dot { background: var(--ee-blue-gray); }
-.ee-diagram .node.center {
-  left: 50%; top: 50%; transform: translate(-50%, -50%);
-  padding: 18px 22px; font-size: 14px; border-radius: 14px;
-  background: var(--ee-navy); color: var(--ee-offwhite);
-  box-shadow: 0 20px 50px -20px rgba(39,68,144,0.55);
+.brand { display: inline-flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 600; letter-spacing: -0.025em; }
+.brand img { width: 30px; height: 30px; object-fit: contain; transition: filter .4s ease; }
+.nav.on-dark .brand img { filter: brightness(0) invert(1); }
+.nav-right { display: flex; align-items: center; gap: 28px; }
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-links a { font-size: 16px; font-weight: 500; opacity: .78; transition: opacity .2s; }
+.nav-links a:hover { opacity: 1; }
+.nav .pill { height: 44px; padding: 0 18px; }
+.nav.on-dark .pill { background: #fff; color: var(--ink); }
+.menu-btn {
+  display: none; width: 44px; height: 44px; margin-right: -10px;
+  background: none; border: 0; cursor: pointer; align-items: center; justify-content: center;
 }
-.ee-diagram .node.center .dot { background: var(--ee-baby-blue); }
-.ee-diagram .n1 { top: 8%;  left: 6%; }
-.ee-diagram .n2 { top: 14%; right: 6%; }
-.ee-diagram .n3 { bottom: 22%; left: 4%; }
-.ee-diagram .n4 { bottom: 8%; right: 10%; }
-.ee-diagram .n5 { top: 50%; left: 8%; transform: translateY(-50%); }
-.ee-diagram .n6 { top: 50%; right: 6%; transform: translateY(-50%); }
-.ee-diagram svg.lines {
-  position: absolute; inset: 0; width: 100%; height: 100%;
+.menu-btn svg { width: 22px; height: 22px; }
+.menu-btn .x { display: none; }
+.nav.menu-open .menu-btn .bars { display: none; }
+.nav.menu-open .menu-btn .x { display: block; }
+.menu {
+  display: none;
+  position: absolute; top: calc(100% - 4px); left: var(--inset); right: var(--inset);
+  padding: 10px 22px 22px;
+  border-radius: 28px;
+  background: rgba(255,255,255,.94);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  box-shadow: 0 30px 60px -30px rgba(0,0,0,.35), 0 0 0 1px var(--line);
+  color: var(--ink);
 }
-.ee-diagram svg.lines path {
-  stroke: var(--ee-blue-gray); stroke-width: 1.2; fill: none;
-  stroke-dasharray: 3 4; opacity: .55;
-}
+.menu a { display: block; padding: 16px 2px; font-size: 20px; font-weight: 500; border-bottom: 1px solid var(--line); }
+.menu a:last-of-type { border-bottom: 0; }
+.nav .menu .pill { display: flex; margin-top: 12px; height: 52px; font-size: 17px; color: #fff; background: var(--ink); border-bottom: 0; }
+.nav.menu-open .menu { display: block; animation: drop .35s var(--ease) both; }
+@keyframes drop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 
-/* ===========================================================
-   EE — What we do (3 column)
-   =========================================================== */
-.ee-what .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-@media (max-width: 880px) { .ee-what .cards { grid-template-columns: 1fr; } }
-.ee-what .card { display: flex; flex-direction: column; gap: 14px; min-height: 240px; }
-.ee-what .card .num {
-  font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--secondary);
-}
-.ee-what .card h3 { margin-bottom: 4px; }
-.ee-what .card .ic {
-  width: 36px; height: 36px; border-radius: 10px;
-  background: var(--ee-baby-blue); color: var(--ee-navy);
-  display: grid; place-items: center;
-  margin-bottom: 8px;
-}
-
-/* ===========================================================
-   EE — Problem
-   =========================================================== */
-.ee-problem { background: var(--ee-cream); }
-.ee-problem .grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start;
-}
-@media (max-width: 880px) { .ee-problem .grid { grid-template-columns: 1fr; gap: 32px; } }
-.ee-problem ul { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 14px; }
-.ee-problem ul li {
-  display: grid; grid-template-columns: 24px 1fr; gap: 14px; align-items: start;
-  padding: 16px 0; border-top: 1px solid var(--border); color: var(--t-soft);
-}
-.ee-problem ul li:last-child { border-bottom: 1px solid var(--border); }
-.ee-problem ul li .x {
-  width: 22px; height: 22px; border-radius: 50%;
-  background: var(--ee-offwhite); border: 1px solid var(--border);
-  color: var(--ee-blue-gray); display: grid; place-items: center;
-  font-family: var(--mono); font-size: 12px;
-}
-.stat-card {
-  background: #fff; border: 1px solid var(--border); border-radius: var(--r-md);
-  padding: 24px; display: grid; gap: 10px;
-}
-.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.stat-grid .stat-card .v {
-  font-size: clamp(34px, 4vw, 48px); font-weight: 700; color: var(--ee-navy); letter-spacing: -0.02em;
-  line-height: 1;
-}
-.stat-grid .stat-card .l { font-size: 13px; color: var(--secondary); font-weight: 500; }
-
-/* ===========================================================
-   EE — Product teaser (Friddy)
-   =========================================================== */
-.ee-teaser .row {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
-  background: #fff; border: 1px solid var(--border); border-radius: var(--r-lg);
-  overflow: hidden;
-}
-@media (max-width: 880px) { .ee-teaser .row { grid-template-columns: 1fr; } }
-.ee-teaser .copy { padding: 48px; }
-.ee-teaser .copy .eyebrow { color: var(--ee-blue-gray); }
-.ee-teaser .copy h2 { color: var(--ee-navy); margin-top: 14px; }
-.ee-teaser .copy p { margin-top: 18px; }
-.ee-teaser .copy .cta-row { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
-.ee-teaser .visual {
-  background: var(--ee-cream);
-  min-height: 420px;
-  position: relative;
-  padding: 36px;
-  border-left: 1px solid var(--border);
-}
-.ee-teaser .visual .badge {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 8px 12px; border-radius: var(--r-pill);
-  background: #fff; border: 1px solid var(--border);
-  font-size: 12px; color: var(--fr-green); font-weight: 500;
-}
-.ee-teaser .visual .badge .swatch { width:10px; height:10px; border-radius: 50%; background: var(--fr-green); }
-.ee-teaser .visual h3 {
-  color: var(--fr-green); font-size: clamp(28px, 3vw, 36px); margin-top: 18px;
-  letter-spacing: -0.02em;
-}
-.ee-teaser .visual .tag-row {
-  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px;
-}
-.ee-teaser .visual .tag {
-  font-size: 12px; padding: 6px 10px; border-radius: var(--r-pill);
-  background: #fff; border: 1px solid var(--border); color: var(--fr-green);
-}
-
-/* ===========================================================
-   Footer
-   =========================================================== */
-.footer {
-  background: #fff; border-top: 1px solid var(--border);
-  padding: 56px 0 32px;
-}
-.footer .grid {
-  display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 40px;
-}
-@media (max-width: 880px) { .footer .grid { grid-template-columns: 1fr 1fr; } }
-.footer h4 { font-size: 13px; color: var(--t-main); margin-bottom: 12px; font-weight: 600; }
-.footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-.footer ul li a { font-size: 14px; color: var(--t-soft); }
-.footer ul li a:hover { color: var(--heading); }
-.footer .bottom {
-  margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border);
-  display: flex; justify-content: space-between; align-items: center;
-  font-size: 13px; color: var(--secondary);
-}
-
-/* ===========================================================
-   Friddy — Hero
-   =========================================================== */
-.fr-hero { padding-top: clamp(56px, 7vw, 88px); padding-bottom: clamp(64px, 8vw, 104px); }
-.fr-hero .grid {
-  display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center;
-}
-@media (max-width: 980px) { .fr-hero .grid { grid-template-columns: 1fr; gap: 40px; } }
-.fr-hero h1 { color: var(--fr-green); }
-.fr-hero .meta { display: flex; gap: 10px; align-items: center; margin-bottom: 20px; }
-.fr-hero .meta .pill {
-  font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
-  padding: 6px 10px; border-radius: var(--r-pill);
-  background: var(--fr-green); color: var(--fr-offwhite);
-}
-.fr-hero .meta .by {
-  font-size: 12px; color: var(--fr-sage); letter-spacing: .02em;
-}
-.fr-hero .lead { margin-top: 24px; }
-.fr-hero .cta-row { display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
-
-/* iPhone 16 Pro frame */
-.iphone {
-  width: 100%;
-  max-width: 340px;
-  aspect-ratio: 9 / 19.5;
-  position: relative;
-  margin: 0 auto;
-  background: linear-gradient(145deg, #3a3a3c 0%, #1c1c1e 35%, #1c1c1e 65%, #3a3a3c 100%);
-  border-radius: 56px;
-  padding: 9px;
-  box-shadow:
-    0 60px 90px -50px rgba(0,59,47,0.45),
-    0 24px 50px -28px rgba(0,59,47,0.30),
-    inset 0 0 0 1.2px rgba(255,255,255,0.08),
-    inset 0 0 0 3px rgba(0,0,0,0.5);
-}
-.iphone::before {
-  content: ""; position: absolute; inset: 2px;
-  border-radius: 54px; pointer-events: none;
-  border: 1px solid rgba(255,255,255,0.045);
-}
-/* Side buttons — subtle */
-.iphone::after {
-  content: ""; position: absolute;
-  left: -2px; top: 22%;
-  width: 3px; height: 32px;
-  background: linear-gradient(90deg, #2a2a2c, #1c1c1e);
-  border-radius: 2px 0 0 2px;
-  box-shadow:
-    0 56px 0 #2a2a2c, /* volume down */
-    0 110px 0 #2a2a2c; /* action button (i16 Pro replaces mute) */
-}
-.iphone-screen {
-  width: 100%; height: 100%;
-  border-radius: 48px;
-  overflow: hidden;
-  position: relative;
-  background: #000;
-  display: block;
-}
-.iphone-screen img {
-  width: 100%; height: 100%;
-  object-fit: cover; object-position: center top;
-  display: block;
-  transition: opacity .25s ease;
-}
-
-/* Screen picker */
-.screen-picker {
-  display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
-  margin-top: 24px;
-}
-.screen-picker button {
-  appearance: none; cursor: pointer;
-  background: var(--fr-offwhite); color: var(--fr-green);
-  border: 1px solid var(--border);
-  border-radius: var(--r-pill);
-  padding: 7px 14px; font: 500 12px/1 var(--sans);
-  letter-spacing: .01em;
-  transition: background-color .15s, color .15s, border-color .15s, transform .15s;
-}
-.screen-picker button:hover {
-  transform: translateY(-1px);
-  border-color: var(--fr-green);
-}
-.screen-picker button[aria-pressed="true"] {
-  background: var(--fr-green); color: var(--fr-offwhite); border-color: var(--fr-green);
-}
-
-/* Legacy mock — keep classes for backward compat */
-.phone {
-  width: 100%;
-  max-width: 360px;
-  margin: 0 auto;
-  aspect-ratio: 360 / 740;
-  background: #0f1a17;
-  border-radius: 44px;
-  padding: 14px;
-  position: relative;
-  box-shadow: 0 60px 80px -40px rgba(0,59,47,0.35), 0 20px 40px -20px rgba(0,59,47,0.25);
-}
-.phone-screen {
-  width: 100%; height: 100%;
-  background: var(--fr-offwhite);
-  border-radius: 32px;
-  overflow: hidden;
-  position: relative;
-  display: flex; flex-direction: column;
-}
-.phone-notch {
-  position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
-  width: 100px; height: 28px; background: #0f1a17; border-radius: 14px; z-index: 2;
-}
-.phone-status {
-  padding: 16px 22px 6px;
-  display: flex; justify-content: space-between; align-items: center;
-  font-size: 12px; font-weight: 600; color: var(--fr-green);
-}
-.phone-status .right { display: inline-flex; gap: 6px; align-items: center; }
-.phone-status .right span {
-  width: 16px; height: 10px; border: 1.5px solid var(--fr-green); border-radius: 3px;
-  position: relative;
-}
-.phone-status .right span::after {
-  content:""; position: absolute; right: -3px; top: 2px; width: 2px; height: 4px;
-  background: var(--fr-green); border-radius: 1px;
-}
-
-.phone-app {
-  padding: 14px 18px 0;
-  overflow: hidden; flex: 1;
-  display: flex; flex-direction: column; gap: 14px;
-}
-.phone-app .greet { display: flex; justify-content: space-between; align-items: center; }
-.phone-app .greet .h {
-  font-size: 11px; color: var(--fr-sage); text-transform: uppercase; letter-spacing: .08em;
-  font-family: var(--mono);
-}
-.phone-app .greet h4 { font-size: 20px; color: var(--fr-green); margin-top: 2px; letter-spacing: -0.01em; }
-.phone-app .greet .avatar {
-  width: 36px; height: 36px; border-radius: 50%;
-  background: var(--fr-papaya); color: var(--fr-green);
-  display: grid; place-items: center; font-weight: 700; font-size: 13px;
-}
-
-/* Generic phone-card */
-.p-card {
-  background: #fff; border: 1px solid var(--border); border-radius: 14px;
-  padding: 14px; display: flex; flex-direction: column; gap: 10px;
-}
-.p-card .top { display: flex; justify-content: space-between; align-items: center; }
-.p-card .top .title { font-size: 13px; font-weight: 600; color: var(--fr-green); }
-.p-card .top .meta { font-size: 11px; color: var(--fr-sage); }
-.p-card .row {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 8px 0;
-  border-top: 1px dashed var(--border);
-  font-size: 13px; color: var(--t-main);
-}
-.p-card .row:first-of-type { border-top: 0; }
-.p-card .row .left { display: inline-flex; align-items: center; gap: 10px; }
-.p-card .row .left .sq {
-  width: 16px; height: 16px; border: 1.5px solid var(--fr-sage); border-radius: 4px;
-  display: grid; place-items: center; background: #fff;
-}
-.p-card .row .left .sq.done {
-  background: var(--fr-green); border-color: var(--fr-green); color: var(--fr-offwhite);
-}
-.p-card .row .left .sq.done svg { width: 10px; height: 10px; }
-.p-card .row .left .name.strike { text-decoration: line-through; color: var(--fr-sage); }
-.p-card .row .right { font-size: 12px; color: var(--fr-sage); }
-
-.p-cta {
-  margin-top: auto;
-  background: var(--fr-papaya); color: var(--fr-green);
-  border-radius: var(--r-pill);
-  padding: 12px 16px;
-  display: flex; justify-content: center; align-items: center; gap: 8px;
-  font-weight: 600; font-size: 13px;
-}
-
-/* ===========================================================
-   Friddy — Product loop
-   =========================================================== */
-.fr-loop { background: var(--fr-cream); }
-.fr-loop .loop-grid {
-  display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px;
-}
-@media (max-width: 1100px) { .fr-loop .loop-grid { grid-template-columns: repeat(4, 1fr); } }
-@media (max-width: 640px) { .fr-loop .loop-grid { grid-template-columns: repeat(2, 1fr); } }
-.fr-loop .step {
-  background: #fff; border: 1px solid var(--border); border-radius: var(--r-md);
-  padding: 20px 18px;
-  display: flex; flex-direction: column; gap: 10px;
-  min-height: 180px;
-  position: relative;
-}
-.fr-loop .step .n {
-  font-family: var(--mono); font-size: 11px; color: var(--fr-sage); letter-spacing: .08em;
-}
-.fr-loop .step h4 {
-  font-size: 15px; color: var(--fr-green); line-height: 1.25;
-}
-.fr-loop .step p { font-size: 13px; color: var(--t-soft); }
-.fr-loop .step .ic {
-  width: 30px; height: 30px; border-radius: 8px;
-  display: grid; place-items: center;
-  background: var(--fr-cream); color: var(--fr-green);
-}
-
-/* ===========================================================
-   Friddy — UI mockups grid
-   =========================================================== */
-.fr-mocks .grid {
-  display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px;
-}
-@media (max-width: 1000px) { .fr-mocks .grid { grid-template-columns: repeat(2, 1fr); } }
-.mock {
-  background: #fff; border: 1px solid var(--border); border-radius: var(--r-md);
-  padding: 22px; display: flex; flex-direction: column; gap: 12px;
-  min-height: 360px;
-}
-.mock.span-2 { grid-column: span 2; }
-.mock.span-3 { grid-column: span 3; }
-.mock .label { font-family: var(--mono); font-size: 11px; color: var(--fr-sage); letter-spacing: .08em; text-transform: uppercase; }
-.mock h4 { color: var(--fr-green); font-size: 17px; line-height: 1.25; }
-.mock .desc { font-size: 13px; color: var(--t-soft); }
-@media (max-width: 1000px) {
-  .mock.span-2, .mock.span-3 { grid-column: span 2; }
-}
-
-/* Mock: Smart List */
-.mock-list { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
-.mock-list .item {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 10px 12px;
-  border: 1px solid var(--border); border-radius: 10px;
-  font-size: 13px; color: var(--t-main);
-}
-.mock-list .item .left { display: inline-flex; align-items: center; gap: 10px; }
-.mock-list .item .left .sq {
-  width: 16px; height: 16px; border: 1.5px solid var(--fr-sage); border-radius: 4px;
-  display: grid; place-items: center;
-}
-.mock-list .item.done .left .sq {
-  background: var(--fr-green); border-color: var(--fr-green); color: var(--fr-offwhite);
-}
-.mock-list .item.done .name { text-decoration: line-through; color: var(--fr-sage); }
-.mock-list .item .right { font-size: 11px; color: var(--fr-sage); font-family: var(--mono); }
-.mock-list .item.flag { background: color-mix(in oklab, var(--fr-papaya) 18%, #fff); border-color: color-mix(in oklab, var(--fr-papaya) 40%, var(--border)); }
-
-/* Mock: Inventory */
-.inv {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px;
-}
-.inv .cell {
-  border: 1px solid var(--border); border-radius: 10px;
-  padding: 10px; display: flex; flex-direction: column; gap: 6px;
-  background: #fff;
-}
-.inv .cell .ph {
-  height: 44px; border-radius: 6px;
-  background: repeating-linear-gradient(45deg, var(--fr-cream) 0 6px, #fff 6px 12px);
-  border: 1px solid var(--border);
-}
-.inv .cell .name { font-size: 12px; color: var(--fr-green); font-weight: 600; line-height: 1.1; }
-.inv .cell .qty { font-size: 11px; color: var(--fr-sage); font-family: var(--mono); }
-.inv .cell.low .qty { color: var(--fr-papaya); }
-.inv .cell .bar {
-  height: 4px; background: var(--fr-cream); border-radius: 2px; overflow: hidden;
-}
-.inv .cell .bar > span { display:block; height:100%; background: var(--fr-green); border-radius: 2px; }
-.inv .cell.low .bar > span { background: var(--fr-papaya); }
-
-/* Mock: Expiry alert */
-.expiry {
-  margin-top: 6px;
-  background: color-mix(in oklab, var(--fr-papaya) 14%, #fff);
-  border: 1px solid color-mix(in oklab, var(--fr-papaya) 38%, var(--border));
-  border-radius: 12px;
-  padding: 14px;
-  display: flex; flex-direction: column; gap: 10px;
-}
-.expiry .head { display: flex; align-items: center; gap: 10px; }
-.expiry .head .ic {
-  width: 28px; height: 28px; border-radius: 8px;
-  background: var(--fr-papaya); color: var(--fr-green);
-  display: grid; place-items: center;
-}
-.expiry .head .title { font-weight: 600; color: var(--fr-green); font-size: 13px; }
-.expiry .body { font-size: 13px; color: var(--t-soft); }
-.expiry .body strong { color: var(--fr-green); }
-.expiry .actions { display: flex; gap: 8px; }
-.expiry .actions button {
-  appearance: none; cursor: pointer; border: 0;
-  font: 500 12px/1 var(--sans); padding: 8px 12px; border-radius: var(--r-pill);
-}
-.expiry .actions .primary { background: var(--fr-green); color: var(--fr-offwhite); }
-.expiry .actions .ghost { background: #fff; color: var(--fr-green); border: 1px solid var(--border); }
-
-/* Mock: Recipe */
-.recipe {
-  margin-top: 6px;
-  background: #fff; border: 1px solid var(--border); border-radius: 12px;
-  overflow: hidden;
-}
-.recipe .img {
-  height: 100px;
-  background:
-    repeating-linear-gradient(45deg, var(--fr-cream) 0 8px, #fff 8px 16px);
-  position: relative;
-  border-bottom: 1px solid var(--border);
-}
-.recipe .img .tag {
-  position: absolute; top: 8px; left: 8px;
-  background: var(--fr-green); color: var(--fr-offwhite);
-  font-family: var(--mono); font-size: 10px; letter-spacing: .06em;
-  padding: 4px 8px; border-radius: var(--r-pill);
-}
-.recipe .img .ph {
-  position: absolute; bottom: 8px; right: 8px;
-  font-family: var(--mono); font-size: 10px; color: var(--fr-sage); letter-spacing: .04em;
-}
-.recipe .body { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
-.recipe .body .title { font-size: 14px; font-weight: 600; color: var(--fr-green); }
-.recipe .body .ings { display: flex; flex-wrap: wrap; gap: 6px; }
-.recipe .body .ings span {
-  font-size: 11px; padding: 4px 8px; border-radius: var(--r-pill);
-  background: var(--fr-cream); color: var(--fr-green);
-}
-.recipe .body .meta { display: flex; gap: 10px; font-size: 11px; color: var(--fr-sage); font-family: var(--mono); }
-
-/* Mock: AI Price Insights card (legacy class name: .reorder) */
-.reorder {
-  margin-top: 6px; background: var(--fr-green); color: var(--fr-offwhite);
-  border-radius: 12px; padding: 14px;
-  display: flex; flex-direction: column; gap: 10px;
-}
-.reorder .top { display: flex; justify-content: space-between; align-items: center; }
-.reorder .top .label { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; opacity: .7; }
-.reorder .top .price { font-weight: 700; font-size: 16px; }
-.reorder .item-row { display: flex; align-items: center; gap: 10px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.12); }
-.reorder .item-row .ph {
-  width: 36px; height: 36px; border-radius: 8px;
-  background: repeating-linear-gradient(45deg, rgba(255,255,255,.07) 0 4px, rgba(255,255,255,.03) 4px 8px);
-}
-.reorder .item-row .name { font-size: 13px; font-weight: 500; }
-.reorder .item-row .qty { font-size: 11px; opacity: .7; font-family: var(--mono); }
-.reorder .btn-confirm {
-  margin-top: auto;
-  background: var(--fr-papaya); color: var(--fr-green);
-  border-radius: var(--r-pill); padding: 10px 14px;
-  font-weight: 600; font-size: 13px; text-align: center;
-}
-
-/* Mock: Budget */
-.budget { margin-top: 6px; display: flex; flex-direction: column; gap: 12px; }
-.budget .big {
-  font-size: 36px; font-weight: 700; color: var(--fr-green); letter-spacing: -0.02em;
-  line-height: 1;
-}
-.budget .big .small { font-size: 14px; color: var(--fr-sage); font-weight: 500; margin-left: 6px; }
-.budget .ring {
-  height: 10px; border-radius: var(--r-pill); background: var(--fr-cream); overflow: hidden;
-}
-.budget .ring > span { display:block; height:100%; background: var(--fr-green); border-radius: var(--r-pill); }
-.budget .legend { display: flex; justify-content: space-between; font-size: 11px; font-family: var(--mono); color: var(--fr-sage); letter-spacing: .04em; }
-.budget .breakdown { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
-.budget .breakdown .b {
-  background: #fff; border: 1px solid var(--border); border-radius: 10px;
-  padding: 10px 12px; display: flex; flex-direction: column; gap: 4px;
-}
-.budget .breakdown .b .l { font-size: 11px; color: var(--fr-sage); }
-.budget .breakdown .b .v { font-size: 14px; font-weight: 600; color: var(--fr-green); }
-.budget .breakdown .b.delta .v { color: var(--fr-papaya); }
-
-/* ===========================================================
-   Friddy — Why it matters
-   =========================================================== */
-.fr-why .grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
-}
-@media (max-width: 880px) { .fr-why .grid { grid-template-columns: 1fr; } }
-.fr-why .card {
-  display: flex; flex-direction: column; gap: 16px;
-  background: #fff;
-}
-.fr-why .card .big {
-  font-size: clamp(40px, 4.5vw, 60px); font-weight: 700;
-  color: var(--fr-green); letter-spacing: -0.02em; line-height: 1;
-}
-.fr-why .card .big .unit { color: var(--fr-papaya); font-size: 0.45em; vertical-align: top; margin-left: 4px; font-weight: 500; }
-.fr-why .card h4 { color: var(--fr-green); font-size: 18px; }
-.fr-why .card p { font-size: 14px; }
-
-/* ===========================================================
-   Friddy — CTA band
-   =========================================================== */
-.fr-cta {
-  background: var(--fr-green); color: var(--fr-offwhite);
-  border-radius: var(--r-lg);
-  padding: clamp(36px, 5vw, 64px);
-  margin: 0 var(--gutter) clamp(72px, 9vw, 96px);
-  max-width: calc(var(--max) - 0px);
-  display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: center;
-}
-.fr-cta-outer { padding-top: 0; padding-bottom: 0; }
-.fr-cta h2 { color: var(--fr-offwhite); }
-.fr-cta p { color: color-mix(in oklab, var(--fr-offwhite) 80%, var(--fr-sage)); margin-top: 12px; }
-.fr-cta .actions { display: flex; flex-direction: column; gap: 10px; }
-.fr-cta .actions .btn-primary { justify-content: center; }
-.fr-cta .actions .btn-secondary {
-  background: transparent; color: var(--fr-offwhite); border-color: color-mix(in oklab, var(--fr-offwhite) 35%, transparent);
-  justify-content: center;
-}
-.fr-cta .actions .btn-secondary:hover { background: color-mix(in oklab, var(--fr-offwhite) 8%, transparent); }
-@media (max-width: 880px) {
-  .fr-cta { grid-template-columns: 1fr; margin: 0 var(--gutter) 56px; }
-}
-
-/* EE CTA */
-.ee-cta {
-  background: var(--ee-navy); color: var(--ee-offwhite);
-  border-radius: var(--r-lg);
-  padding: clamp(36px, 5vw, 64px);
-  margin: 0 var(--gutter) clamp(72px, 9vw, 96px);
-  display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: center;
-}
-.ee-cta-outer { padding-top: 0; padding-bottom: 0; }
-.ee-cta h2 { color: var(--ee-offwhite); }
-.ee-cta p { color: color-mix(in oklab, var(--ee-offwhite) 75%, var(--ee-blue-gray)); margin-top: 12px; max-width: 52ch; }
-.ee-cta .actions { display: flex; flex-direction: column; gap: 10px; }
-.ee-cta .actions .btn-primary { background: var(--ee-offwhite); color: var(--ee-navy); justify-content: center; }
-.ee-cta .actions .btn-primary:hover { background: color-mix(in oklab, var(--ee-offwhite) 88%, black); }
-.ee-cta .actions .btn-secondary {
-  background: transparent; color: var(--ee-offwhite);
-  border-color: color-mix(in oklab, var(--ee-offwhite) 35%, transparent);
-  justify-content: center;
-}
-.ee-cta .actions .btn-secondary:hover { background: color-mix(in oklab, var(--ee-offwhite) 8%, transparent); }
-@media (max-width: 880px) {
-  .ee-cta { grid-template-columns: 1fr; margin: 0 var(--gutter) 56px; }
-}
-
-/* Utility icons */
-.ico { width: 18px; height: 18px; }
-
-/* Focus */
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-
-/* ===========================================================
-   Responsive — mobile
-   =========================================================== */
-.ee-hero .meta, .fr-hero .meta { flex-wrap: wrap; }
-@media (max-width: 760px) {
-  section [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
-  .ee-hero .cta-row, .fr-hero .cta-row { flex-direction: column; align-items: stretch; }
-  .ee-hero .cta-row .btn, .fr-hero .cta-row .btn { justify-content: center; }
-  .ee-teaser .copy { padding: 32px 26px; }
-  .ee-teaser .visual { min-height: 280px; padding: 28px 26px; }
-  .fr-mocks .grid { gap: 14px; }
-}
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .menu-btn { display: inline-flex; }
+  .nav-right { gap: 8px; }
+}
+.brand span { white-space: nowrap; }
 @media (max-width: 520px) {
-  :root { --gutter: 18px; }
-  .topbar-inner { height: 60px; }
-  .mobile-nav { max-height: calc(100vh - 60px); }
-  h1 { font-size: clamp(30px, 8.5vw, 40px); }
-  .ee-cta, .fr-cta { padding: 28px 24px; }
-  .loop-grid { grid-template-columns: 1fr 1fr !important; }
-  .inv { grid-template-columns: repeat(2, 1fr); }
+  :root { --nav-h: 64px; }
+  .brand { font-size: 17px; gap: 8px; }
+  .brand img { width: 26px; height: 26px; }
+  .nav .pill { height: 38px; padding: 0 14px; font-size: 14px; }
+}
+@media (max-width: 440px) {
+  .nav-right > .pill { display: none; }
+}
+
+/* ===========================================================
+   Hero — a rounded sheet that fills the first screen
+   =========================================================== */
+.hero { padding: 0 var(--inset); }
+.hero-card {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: max(620px, 100svh);
+  display: grid; place-items: center; text-align: center;
+  background: var(--hero);
+  border-radius: 0 0 var(--r-sheet) var(--r-sheet);
+}
+.aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.aurora i {
+  position: absolute; display: block; border-radius: 50%;
+  filter: blur(70px); opacity: .9;
+  animation: drift 26s ease-in-out infinite alternate;
+}
+.aurora .a1 { width: 52vmax; height: 52vmax; left: -16vmax; top: -22vmax; background: #D3E6F5; }
+.aurora .a2 { width: 40vmax; height: 40vmax; right: -14vmax; top: 4vmax; background: #FAF5EC; animation-duration: 30s; animation-delay: -6s; }
+.aurora .a3 { width: 46vmax; height: 46vmax; left: 18vw; bottom: -34vmax; background: #F3DCC6; opacity: .7; animation-duration: 34s; animation-delay: -12s; }
+.aurora .a4 { width: 26vmax; height: 26vmax; right: 12vw; bottom: -6vmax; background: #DCE7F0; opacity: .8; animation-duration: 22s; animation-delay: -3s; }
+@keyframes drift {
+  0%   { transform: translate3d(0,0,0) scale(1); }
+  50%  { transform: translate3d(4vmax, 3vmax, 0) scale(1.08); }
+  100% { transform: translate3d(-3vmax, 5vmax, 0) scale(.96); }
+}
+.hero-copy { padding: calc(var(--nav-h) + 24px) var(--gutter) 96px; max-width: 980px; }
+.hero h1 {
+  font-size: clamp(38px, 4.8vw, 66px);
+  line-height: 1.12; letter-spacing: -0.035em;
+}
+.hero p {
+  margin-top: 22px;
+  font-size: clamp(18px, 1.7vw, 24px); font-weight: 500; letter-spacing: -0.015em;
+  color: var(--ink-soft);
+}
+.hero-copy > * { animation: rise 1.2s var(--ease) both; }
+.hero-copy > p { animation-delay: .15s; }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+.scroll-cue {
+  position: absolute; left: 50%; bottom: clamp(20px, 3vw, 36px);
+  width: 48px; height: 48px; margin-left: -24px;
+  display: grid; place-items: center; color: var(--ink);
+  animation: bob 2.6s ease-in-out infinite;
+}
+.scroll-cue svg { width: 20px; height: 20px; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+/* ===========================================================
+   Introducing Friddy
+   =========================================================== */
+.intro { padding: clamp(112px, 13vw, 176px) 0 clamp(72px, 9vw, 120px); text-align: center; }
+.kicker { font-size: 18px; font-weight: 600; color: var(--blue); letter-spacing: -0.01em; }
+.h2 { font-size: clamp(32px, 3.7vw, 50px); line-height: 1.24; letter-spacing: -0.03em; }
+.intro .h2 { margin-top: 18px; }
+.store-row { margin-top: 36px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.store {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 54px; padding: 0 22px 0 18px; border-radius: 16px;
+  background: var(--mist); font-size: 17px; font-weight: 600;
+  transition: background-color .2s, transform .35s var(--ease);
+}
+.store:hover { background: #EAEAEE; transform: scale(1.02); }
+.store svg { width: 20px; height: 20px; }
+
+/* Phone stage */
+.stage { position: relative; margin: clamp(48px, 6vw, 72px) auto 0; max-width: 1100px; padding: 0 var(--gutter); }
+.iphone {
+  width: 100%; max-width: 300px; aspect-ratio: 9 / 19.5;
+  position: relative; margin: 0 auto;
+  background: linear-gradient(145deg, #3a3a3c 0%, #1c1c1e 35%, #1c1c1e 65%, #3a3a3c 100%);
+  border-radius: 52px; padding: 9px;
+  box-shadow:
+    0 80px 120px -60px rgba(20,30,50,.45),
+    0 30px 60px -30px rgba(20,30,50,.30),
+    inset 0 0 0 1.2px rgba(255,255,255,.08),
+    inset 0 0 0 3px rgba(0,0,0,.5);
+}
+.iphone::before { content: ""; position: absolute; inset: 2px; border-radius: 50px; pointer-events: none; border: 1px solid rgba(255,255,255,.045); }
+.iphone::after {
+  content: ""; position: absolute; left: -2px; top: 22%;
+  width: 3px; height: 32px; border-radius: 2px 0 0 2px;
+  background: linear-gradient(90deg, #2a2a2c, #1c1c1e);
+  box-shadow: 0 52px 0 #2a2a2c, 0 100px 0 #2a2a2c;
+}
+.iphone-screen { width: 100%; height: 100%; border-radius: 44px; overflow: hidden; position: relative; background: #F3F7F4; }
+.iphone-screen img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;
+  transition: opacity .45s ease, transform .6s var(--ease);
+}
+.iphone-screen img.out { opacity: 0; transform: scale(1.015); }
+
+/* Floating notes around the phone */
+.note {
+  position: absolute; z-index: 2; left: 50%; width: 268px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 18px 14px 14px; border-radius: 22px; text-align: left;
+  background: rgba(255,255,255,.88);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  box-shadow: 0 28px 50px -24px rgba(20,30,50,.28), 0 2px 8px rgba(20,30,50,.05), 0 0 0 1px rgba(0,0,0,.04);
+}
+.note .em { flex: none; width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; font-size: 22px; background: var(--mist); }
+.note b { display: block; font-size: 15px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
+.note span { display: block; font-size: 13px; color: var(--mute); line-height: 1.35; margin-top: 2px; }
+.note { animation: hover 7s ease-in-out infinite; }
+.n1 { top: 8%;  margin-left: -470px; animation-delay: -1s; }
+.n2 { top: 20%; margin-left: 200px;  animation-delay: -3.5s; }
+.n3 { top: 56%; margin-left: -500px; animation-delay: -5s; }
+.n4 { top: 66%; margin-left: 230px;  animation-delay: -2s; }
+@keyframes hover { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+@media (max-width: 1100px) {
+  .n1 { margin-left: -400px; } .n3 { margin-left: -420px; }
+  .n2 { margin-left: 150px; }  .n4 { margin-left: 170px; }
+}
+@media (max-width: 900px) {
+  .note { width: 236px; padding: 12px 14px 12px 12px; }
+  .note .em { width: 36px; height: 36px; font-size: 19px; border-radius: 11px; }
+  .n1 { margin-left: -300px; top: 10%; } .n4 { margin-left: 90px; top: 70%; }
+  .n2, .n3 { display: none; }
+}
+@media (max-width: 640px) { .note { display: none; } }
+
+/* Feature chips */
+.chips-wrap { margin: clamp(36px, 5vw, 52px) auto 0; max-width: 1080px; }
+.chips {
+  position: relative;
+  display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain;
+  padding: 14px 40px 24px; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip:first-child { margin-left: auto; }
+.chip:last-child { margin-right: auto; }
+.chip {
+  flex: none; height: 50px; padding: 0 20px; cursor: pointer;
+  border: 0; border-radius: 999px;
+  background: var(--mist); color: rgba(0,0,0,.5);
+  font-size: 16px; font-weight: 600; letter-spacing: -0.015em; white-space: nowrap;
+  transition: background-color .35s, color .35s, box-shadow .35s, transform .35s var(--ease);
+}
+.chip:hover { color: rgba(0,0,0,.8); }
+.chip[aria-selected="true"] {
+  background: #fff; color: var(--ink);
+  box-shadow: 0 14px 30px -14px rgba(20,30,50,.35), 0 0 0 1px rgba(0,0,0,.05);
+  transform: translateY(-2px);
+}
+.chip-caption { margin-top: 4px; min-height: 1.5em; font-size: 16px; color: var(--mute); padding: 0 var(--gutter); transition: opacity .3s ease; }
+
+/* ===========================================================
+   How it works — a green sheet with the loop
+   =========================================================== */
+.loop { padding: 0 var(--inset); }
+.loop-card {
+  position: relative; overflow: hidden; isolation: isolate;
+  border-radius: var(--r-sheet);
+  color: #fff;
+  background:
+    radial-gradient(90% 70% at 18% 10%, rgba(64,140,110,.35), transparent 60%),
+    radial-gradient(70% 60% at 100% 100%, rgba(245,158,91,.14), transparent 60%),
+    linear-gradient(160deg, #04493A 0%, var(--green) 45%, #00271F 100%);
+}
+.loop-grid {
+  max-width: var(--max-wide); margin: 0 auto;
+  padding: clamp(72px, 9vw, 128px) var(--gutter);
+  display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(40px, 6vw, 96px); align-items: center;
+}
+.loop-copy .label { font-size: 22px; font-weight: 600; color: rgba(255,255,255,.55); letter-spacing: -0.015em; }
+.loop-copy h2 { margin-top: 14px; font-size: clamp(28px, 2.6vw, 36px); line-height: 1.35; letter-spacing: -0.025em; }
+.loop-copy .sub { margin-top: 18px; font-size: 18px; line-height: 1.6; color: rgba(255,255,255,.7); max-width: 34em; }
+.more {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 30px;
+  font-size: 20px; font-weight: 600; letter-spacing: -0.015em;
+}
+.more svg { width: 18px; height: 18px; transition: transform .35s var(--ease); }
+.more:hover svg { transform: translateX(4px); }
+
+/* Orbit diagram */
+.orbit { --size: min(500px, 84vw); --r: calc(var(--size) * .4); position: relative; width: var(--size); aspect-ratio: 1; margin: 0 auto; }
+.orbit .track { position: absolute; inset: calc(50% - var(--r)); border-radius: 50%; border: 1.5px dashed rgba(255,255,255,.2); }
+.orbit .core {
+  position: absolute; left: 50%; top: 50%; width: 38%; aspect-ratio: 1; transform: translate(-50%,-50%);
+  border-radius: 50%; display: grid; place-content: center; text-align: center;
+  background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.16), rgba(255,255,255,.04));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 30px 60px -20px rgba(0,0,0,.5);
+}
+.orbit .core b { font-size: clamp(22px, 2.4vw, 30px); font-weight: 600; letter-spacing: -0.03em; }
+.orbit .core span { font-size: 13px; color: rgba(255,255,255,.6); margin-top: 2px; }
+.orbit .runner { position: absolute; inset: 0; animation: spin 14s linear infinite; }
+.orbit .runner::before {
+  content: ""; position: absolute; left: 50%; top: calc(50% - var(--r)); width: 14px; height: 14px; margin: -7px 0 0 -7px;
+  border-radius: 50%; background: var(--papaya); box-shadow: 0 0 0 6px rgba(245,158,91,.22), 0 0 24px 4px rgba(245,158,91,.55);
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.orbit .stop {
+  --a: calc(var(--i) * 51.4286deg);
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%,-50%) rotate(var(--a)) translateY(calc(-1 * var(--r))) rotate(calc(-1 * var(--a)));
+}
+.orbit .stop span {
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  padding: 9px 14px; border-radius: 999px;
+  font-size: 15px; font-weight: 600; letter-spacing: -0.01em;
+  background: rgba(10,40,32,.85); color: rgba(255,255,255,.85);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.14);
+  animation: stopOn 14s linear infinite; animation-delay: calc(var(--i) * 2s - .35s);
+}
+@keyframes stopOn {
+  0%, 15%   { background: rgba(10,40,32,.85); color: rgba(255,255,255,.85); transform: scale(1); }
+  2.5%, 12% { background: var(--papaya); color: var(--green); transform: scale(1.08); }
+}
+@media (max-width: 880px) {
+  .loop-grid { grid-template-columns: 1fr; text-align: left; }
+  .orbit { --size: min(420px, 84vw); }
+}
+@media (max-width: 480px) {
+  .orbit { --r: calc(var(--size) * .38); }
+  .orbit .stop span { font-size: 13px; padding: 7px 11px; gap: 4px; }
+}
+
+/* ===========================================================
+   Principles + FAQ — the dark act
+   =========================================================== */
+.trust { position: relative; z-index: 2; margin-top: clamp(40px, 5vw, 64px); }
+.trust-fade {
+  height: clamp(160px, 16vw, 240px);
+  background: linear-gradient(to bottom, #fff 0%, #f6f6f6 12%, #dcdcdc 25%, #ababab 40%, #6f6f6f 56%, #353535 72%, #0e0e0e 88%, #000 100%);
+}
+.trust-body {
+  background: #000; color: #fff;
+  padding: 0 0 clamp(96px, 11vw, 150px);
+  border-radius: 0 0 var(--r-sheet) var(--r-sheet);
+}
+.trust-head { text-align: center; }
+.trust-mark { width: 64px; height: 64px; margin: 0 auto; filter: brightness(0) invert(1); }
+.trust-head .h2 { margin-top: 36px; }
+.trust-head .sub { margin: 22px auto 0; max-width: 26em; font-size: 20px; font-weight: 500; line-height: 1.45; color: rgba(255,255,255,.55); }
+.btn-row { margin-top: 36px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.btn-row .pill { height: 50px; font-size: 17px; }
+
+.tiles { margin: clamp(56px, 7vw, 84px) auto 0; max-width: 1080px; padding: 0 var(--gutter); display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.tile {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 396px; padding: 24px; border-radius: 32px;
+  background: var(--tile);
+  transition: transform .5s var(--ease), background-color .3s;
+}
+.tile:hover { transform: translateY(-4px); background: #232326; }
+.tile .art { flex: 1; display: grid; place-items: center; padding: 18px 0 8px; }
+.tile .art svg { width: 62%; max-width: 200px; height: auto; filter: drop-shadow(0 26px 30px rgba(0,0,0,.55)); transition: transform .8s var(--ease); }
+.tile:hover .art svg { transform: scale(1.05) rotate(-2deg); }
+.tile-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.tile-label { display: block; font-size: 14px; color: rgba(255,255,255,.45); }
+.tile-title { display: block; margin-top: 4px; font-size: 20px; font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; }
+.tile-foot svg { flex: none; width: 20px; height: 20px; align-self: flex-start; margin-top: 4px; opacity: .7; transition: opacity .2s, transform .35s var(--ease); }
+.tile:hover .tile-foot svg { opacity: 1; transform: translate(2px,-2px); }
+@media (max-width: 880px) {
+  .tiles { grid-template-columns: 1fr; max-width: 520px; }
+  .tile { min-height: 320px; }
+}
+
+.faq { margin: clamp(96px, 11vw, 140px) auto 0; }
+.faq-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,.14); }
+.faq-head h2 { font-size: clamp(32px, 3.6vw, 46px); letter-spacing: -0.03em; line-height: 1.15; }
+.faq-head a { display: inline-flex; align-items: center; gap: 4px; font-size: 18px; font-weight: 500; opacity: .85; }
+.faq-head a:hover { opacity: 1; }
+.faq-head a svg { width: 16px; height: 16px; }
+.faq details { border-bottom: 1px solid rgba(255,255,255,.14); }
+.faq summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 26px 0; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.4;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary svg { flex: none; width: 20px; height: 20px; opacity: .7; transition: transform .45s var(--ease), opacity .2s; }
+.faq summary:hover svg { opacity: 1; }
+.faq details[open] summary svg { transform: rotate(90deg); }
+.faq .answer { padding: 0 0 30px; max-width: 46em; }
+.faq details[open] .answer { animation: open .55s var(--ease) both; }
+@keyframes open { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.faq .answer p { font-size: 17px; line-height: 1.65; color: rgba(255,255,255,.7); }
+.faq .answer .links { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.faq .answer .links a { display: inline-flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 600; }
+.faq .answer .links a svg { width: 14px; height: 14px; transition: transform .3s var(--ease); }
+.faq .answer .links a:hover svg { transform: translateX(3px); }
+@media (max-width: 520px) { .faq summary { font-size: 18px; padding: 22px 0; } }
+
+/* ===========================================================
+   Sky — closing call and footer
+   =========================================================== */
+.sky {
+  position: relative; overflow: hidden; isolation: isolate;
+  margin-top: calc(-1 * var(--r-sheet));
+  padding: calc(var(--r-sheet) + clamp(96px, 11vw, 150px)) 0 40px;
+  background: linear-gradient(180deg, #8EAACB 0%, #AFC8E4 30%, #CFE2F3 58%, #EAF3FB 82%, #F7FAFD 100%);
+}
+.clouds { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.clouds i {
+  position: absolute; display: block; border-radius: 50%;
+  background: rgba(255,255,255,.75); filter: blur(28px);
+  animation: cloud 60s linear infinite;
+}
+.clouds .c1 { width: 520px; height: 90px; top: 22%; left: -10%; animation-duration: 90s; }
+.clouds .c2 { width: 360px; height: 70px; top: 34%; left: 40%; opacity: .7; animation-duration: 120s; animation-delay: -40s; }
+.clouds .c3 { width: 640px; height: 120px; top: 62%; left: 10%; opacity: .6; animation-duration: 140s; animation-delay: -70s; }
+.clouds .c4 { width: 300px; height: 60px; top: 14%; left: 70%; opacity: .55; animation-duration: 100s; animation-delay: -20s; }
+@keyframes cloud { from { transform: translateX(-30vw); } to { transform: translateX(60vw); } }
+.sky-cta { text-align: center; padding: 0 var(--gutter); }
+.sky-cta .pill { margin-top: 36px; height: 52px; padding: 0 26px; font-size: 17px; }
+.sky-cta .note-line { margin-top: 16px; font-size: 15px; color: rgba(11,11,12,.55); }
+.foot {
+  max-width: var(--max-wide); margin: clamp(120px, 14vw, 180px) auto 0; padding: 0 var(--gutter);
+  display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap;
+  font-size: 14px;
+}
+.foot-brand img { width: 30px; height: 30px; }
+.foot-brand p { margin-top: 12px; color: rgba(11,11,12,.75); }
+.foot-brand a { display: inline-block; margin-top: 6px; color: rgba(11,11,12,.6); }
+.foot-brand a:hover { color: var(--ink); }
+.foot-links { display: flex; gap: clamp(32px, 5vw, 64px); }
+.foot-links ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; align-content: start; }
+.foot-links a { color: rgba(11,11,12,.8); }
+.foot-links a:hover { color: var(--ink); }
+
+/* Calm when asked */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .orbit .runner { display: none; }
 }
 </style>
 </head>
-<body data-brand="ee" data-screen-label="Everything Essential — Site">
+<body>
 
 <!-- ============================================================
-     Top bar
+     Nav
      ============================================================ -->
-<header class="topbar">
-  <div class="wrap topbar-inner">
-    <a href="#" class="logo" aria-label="Everything Essential home" onclick="setBrand('ee'); return false;">
-      <img src="/design/images/brand/bow-logo-transparent.png" class="logo-mark" id="logoMark" alt="Everything Essential">
-      <span id="logoText">Everything Essential</span>
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="/" class="brand" aria-label="Everything Essential home">
+      <img src="/design/images/brand/bow-logo-transparent.png" alt="">
+      <span>Everything Essential</span>
     </a>
-
-    <div class="brand-toggle" role="tablist" aria-label="Switch brand view">
-      <button role="tab" data-brand="ee" aria-selected="true" onclick="setBrand('ee')">
-        <span class="dot"></span> Everything Essential
-      </button>
-      <button role="tab" data-brand="friddy" aria-selected="false" onclick="setBrand('friddy')">
-        <span class="dot"></span> Friddy
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#friddy">Friddy</a>
+        <a href="/About">About</a>
+        <a href="/Blog">Blog</a>
+        <a href="/Contact">Contact</a>
+      </nav>
+      <a class="pill" href="https://apps.apple.com/kr/app/friddy/id6768114689?l=en-GB" target="_blank" rel="noopener">Download Friddy</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h16M4 15h16"/></svg>
+        <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
-
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#what">What we do</a>
-      <a href="#product">Product</a>
-      <a href="/About">About</a>
-      <a href="/Blog">Blog</a>
-      <a href="/Contact">Contact</a>
-    </nav>
-
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu(this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-    </button>
   </div>
-
-  <nav class="mobile-nav" aria-label="Mobile menu">
-    <a href="#what" onclick="closeMenu()">What we do</a>
-    <a href="#product" onclick="closeMenu()">Product</a>
+  <nav class="menu" id="menu" aria-label="Menu">
+    <a href="#friddy">Friddy</a>
+    <a href="#how">How it works</a>
     <a href="/About">About</a>
     <a href="/Blog">Blog</a>
     <a href="/Contact">Contact</a>
-    <div class="brand-row">
-      <button type="button" data-brand="ee" aria-selected="true" onclick="setBrand('ee'); closeMenu();"><span class="dot" style="background:var(--ee-navy)"></span> Everything Essential</button>
-      <button type="button" data-brand="friddy" aria-selected="false" onclick="setBrand('friddy'); closeMenu();"><span class="dot" style="background:var(--fr-green)"></span> Friddy</button>
-    </div>
-    <a class="btn btn-primary menu-cta" href="https://apps.apple.com/kr/app/friddy/id6768114689?l=en-GB" target="_blank" rel="noopener">Download Friddy</a>
+    <a class="pill" href="https://apps.apple.com/kr/app/friddy/id6768114689?l=en-GB" target="_blank" rel="noopener">Download Friddy</a>
   </nav>
 </header>
 
-<!-- ============================================================
-     EE View
-     ============================================================ -->
-<main id="view-ee" class="view" data-active="true" data-screen-label="EE — Home">
+<main>
 
-  <!-- HERO -->
-  <section class="ee-hero" data-screen-label="EE — Hero">
-    <div class="wrap">
-      <div class="grid">
-        <div>
-          <div class="meta">
-            <span class="pill">Est. 2025 — Everything Essential</span>
-          </div>
-          <h1>Intelligent systems for the<br><span class="accent">essential decisions</span> of daily life.</h1>
-          <p class="lead">Everything Essential builds calm, thoughtful software that connects the small, everyday choices around food, time, money, and waste — so people, families, and households can run on less friction.</p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="#product">
-              Explore our first product
-              <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h10M11 6l4 4-4 4"/></svg>
-            </a>
-            <a class="btn btn-secondary" href="#contact">Partner with us</a>
-          </div>
-        </div>
-
-        <div class="ee-diagram" aria-hidden="true">
-          <svg class="lines" viewBox="0 0 400 420" preserveAspectRatio="none">
-            <path d="M70 60 Q 200 80 200 210"></path>
-            <path d="M330 80 Q 260 130 210 210"></path>
-            <path d="M70 350 Q 180 320 200 230"></path>
-            <path d="M330 360 Q 260 290 215 230"></path>
-            <path d="M60 210 Q 130 210 190 215"></path>
-            <path d="M340 210 Q 270 210 215 215"></path>
-          </svg>
-          <div class="node n1"><span class="dot"></span>Grocery</div>
-          <div class="node n2 sub"><span class="dot"></span>Inventory</div>
-          <div class="node n3 sub"><span class="dot"></span>Time</div>
-          <div class="node n4"><span class="dot"></span>Budget</div>
-          <div class="node n5 sub"><span class="dot"></span>Waste</div>
-          <div class="node n6 sub"><span class="dot"></span>Decisions</div>
-          <div class="node center"><span class="dot"></span>Everything Essential</div>
-        </div>
+  <!-- ============================================================
+       Hero
+       ============================================================ -->
+  <section class="hero" data-nav-light>
+    <div class="hero-card">
+      <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
+      <div class="hero-copy">
+        <h1><strong>Intelligent systems</strong> for the essential decisions of daily life</h1>
+        <p>We're building them at Everything Essential</p>
       </div>
+      <a class="scroll-cue" href="#friddy" aria-label="Scroll to Friddy">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5l5 5 5-5"/></svg>
+      </a>
     </div>
   </section>
 
-  <!-- WHAT WE DO -->
-  <section id="what" class="ee-what" data-screen-label="EE — What we do">
+  <!-- ============================================================
+       Introducing Friddy
+       ============================================================ -->
+  <section class="intro" id="friddy">
+    <span class="anchor" id="product"></span>
     <div class="wrap">
-      <div class="section-head">
-        <div class="col-title">
-          <span class="eyebrow">What we do</span>
-          <h2>One company, focused on the systems that quietly run our lives.</h2>
+      <p class="kicker reveal">Introducing</p>
+      <h2 class="h2 reveal" style="--d:.08s"><strong>Friddy</strong> knows what's in your kitchen,<br> and what to do with it</h2>
+      <div class="store-row reveal" style="--d:.16s">
+        <a class="store" href="https://apps.apple.com/kr/app/friddy/id6768114689?l=en-GB" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.27-.87-2.29-3.46zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.68-.92 2.67.97.08 1.96-.49 2.56-1.22z"/></svg>
+          App Store
+        </a>
+      </div>
+    </div>
+
+    <div class="stage reveal" style="--d:.1s" id="stage">
+      <div class="note n1" aria-hidden="true">
+        <span class="em">🥬</span>
+        <div><b>Spinach</b><span>Best used within 2 days</span></div>
+      </div>
+      <div class="note n2" aria-hidden="true">
+        <span class="em">🏷️</span>
+        <div><b>Eggs · $3.99</b><span>Lowest of 2 stores nearby</span></div>
+      </div>
+      <div class="note n3" aria-hidden="true">
+        <span class="em">🍳</span>
+        <div><b>Kimchi fried rice</b><span>5 ingredients already in stock</span></div>
+      </div>
+      <div class="note n4" aria-hidden="true">
+        <span class="em">💡</span>
+        <div><b>13% less on groceries</b><span>than last month</span></div>
+      </div>
+
+      <div class="iphone">
+        <div class="iphone-screen">
+          <img id="phoneShot" src="/design/images/product/friddy-room.png" alt="Friddy Room: decorating your friend's room with coins you earn">
         </div>
-        <p class="lead">We design intelligent products for the categories most people already think about every day — and most software still ignores. Our work begins with food, but the philosophy is broader: clarity, calm, and better defaults.</p>
       </div>
+    </div>
 
-      <div class="cards">
-        <article class="card">
-          <div class="ic">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          </div>
-          <span class="num">01 / Principle</span>
-          <h3>Calm by default</h3>
-          <p>Our software shouldn't ask for attention. It should reduce the number of decisions someone has to make in a day, not add to them.</p>
-        </article>
-
-        <article class="card">
-          <div class="ic">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-          </div>
-          <span class="num">02 / Principle</span>
-          <h3>Connected, not cluttered</h3>
-          <p>Grocery, inventory, recipes, budget — they're one system in real life. We treat them as one system in software.</p>
-        </article>
-
-        <article class="card">
-          <div class="ic">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>
-          </div>
-          <span class="num">03 / Principle</span>
-          <h3>Trustworthy intelligence</h3>
-          <p>We build with the patience of a system company: explainable defaults, careful data, and decisions you can understand and override.</p>
-        </article>
+    <div class="chips-wrap reveal" style="--d:.15s">
+      <div class="chips" id="chips" role="tablist" aria-label="Friddy features">
+        <button class="chip" type="button" role="tab" aria-selected="true" data-src="/design/images/product/friddy-room.png" data-alt="Friddy Room: decorating your friend's room with coins you earn" data-caption="Earn coins as you go and decorate your friend's room.">🦫 A room to decorate</button>
+        <button class="chip" type="button" role="tab" aria-selected="false" tabindex="-1" data-src="/design/images/product/friddy-deals.png" data-alt="Flyer deals: the lowest price for each item across stores nearby" data-caption="Compares flyer prices across stores near you, item by item.">🏷️ Deals nearby</button>
+        <button class="chip" type="button" role="tab" aria-selected="false" tabindex="-1" data-src="/design/images/product/friddy-recipe-analyzer.png" data-alt="Recipe analyzer: a recipe from a link, split into what's in stock and what to buy" data-caption="Paste a recipe link — see what you have and what to buy.">🔗 Recipes from links</button>
+        <button class="chip" type="button" role="tab" aria-selected="false" tabindex="-1" data-src="/design/images/product/friddy-expiry.png" data-alt="Add item: Friddy predicts the expiration date with AI" data-caption="Add an item and Friddy predicts when it will expire.">⏰ Expiry dates</button>
+        <button class="chip" type="button" role="tab" aria-selected="false" tabindex="-1" data-src="/design/images/product/friddy-ai-insights.png" data-alt="Insights: AI recommendations and monthly grocery spending" data-caption="AI advice on your spending, waste and what to buy next.">💡 Spending insights</button>
       </div>
+      <p class="chip-caption" id="chipCaption" aria-live="polite">Earn coins as you go and decorate your friend's room.</p>
     </div>
   </section>
 
-  <!-- PROBLEM -->
-  <section class="ee-problem" data-screen-label="EE — The problem">
-    <div class="wrap">
-      <div class="grid">
-        <div>
-          <span class="eyebrow">The problem</span>
-          <h2 style="margin-top:14px;">Everyday essentials are fragmented across a dozen disconnected tools.</h2>
-          <p class="lead" style="margin-top:20px;">People keep a grocery list in one app, recipes in another, prices in their head, and expiry dates on a sticker. Most of the friction in daily life isn't a single big problem — it's a thousand small ones that don't talk to each other.</p>
-          <ul>
-            <li><span class="x">×</span><span>The shopping list doesn't know what's already in the fridge.</span></li>
-            <li><span class="x">×</span><span>The recipe app doesn't know what's about to expire.</span></li>
-            <li><span class="x">×</span><span>The budget app doesn't see what got thrown away.</span></li>
-            <li><span class="x">×</span><span>Households repeat the same decisions, week after week, with no memory.</span></li>
-          </ul>
-        </div>
-
-        <div>
-          <div class="stat-grid">
-            <div class="stat-card">
-              <span class="v">~30%</span>
-              <span class="l">of household food is wasted on average, globally.</span>
-            </div>
-            <div class="stat-card">
-              <span class="v">$1.5K</span>
-              <span class="l">average grocery overspend per household, per year.</span>
-            </div>
-            <div class="stat-card">
-              <span class="v">7+</span>
-              <span class="l">disconnected apps used for food &amp; grocery decisions.</span>
-            </div>
-            <div class="stat-card">
-              <span class="v">2.5h</span>
-              <span class="l">weekly spent on planning, listing, and re-checking.</span>
-            </div>
-          </div>
-          <p class="lead" style="margin-top:24px; font-size:14px;">Figures are directional; sourced from publicly available consumer surveys. Replace with your verified numbers.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TEASER: Friddy -->
-  <section id="product" class="ee-teaser" data-screen-label="EE — Product teaser">
-    <div class="wrap">
-      <div class="row">
-        <div class="copy">
-          <span class="eyebrow">Our first product</span>
-          <h2>A smart food operating system, beginning at the kitchen.</h2>
-          <p>Friddy connects grocery planning, kitchen inventory, expiry tracking, recipe recommendations, and price comparison — into one calm, joined-up product. It's the first place we've put the Everything Essential thesis into practice.</p>
-          <div class="cta-row">
-            <button class="btn btn-primary" onclick="setBrand('friddy')">
-              Explore Friddy
-              <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h10M11 6l4 4-4 4"/></svg>
-            </button>
-            <a class="btn btn-secondary" href="https://apps.apple.com/kr/app/friddy/id6768114689?l=en-GB" target="_blank" rel="noopener">Download on App Store</a>
-          </div>
-        </div>
-        <div class="visual">
-          <span class="badge"><span class="swatch"></span> A product by Everything Essential</span>
-          <h3>Friddy — smart food, less waste.</h3>
-          <div class="tag-row">
-            <span class="tag">Grocery</span>
-            <span class="tag">Inventory</span>
-            <span class="tag">Expiry</span>
-            <span class="tag">Recipes</span>
-            <span class="tag">Prices</span>
-            <span class="tag">Budget</span>
-          </div>
-          <p style="margin-top:18px; color: var(--t-soft); max-width: 36ch;">One loop, from shopping list to leftover dinner. Designed for households, built for everyday life.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="ee-cta-outer" data-screen-label="EE — Contact CTA">
-    <div class="wrap" id="contact" style="padding:0;">
-      <div class="ee-cta">
-        <div>
-          <span class="eyebrow" style="color: var(--ee-baby-blue);">Get in touch</span>
-          <h2 style="margin-top:14px;">Building intelligent systems is patient work. We'd like to do it with thoughtful partners.</h2>
-          <p>If you're an investor, distribution partner, or potential collaborator working at the edges of food, household intelligence, or essential consumer software — we'd love to hear from you.</p>
-        </div>
-        <div class="actions">
-          <a class="btn btn-primary" href="mailto:ee.friddy@gmail.com">Contact us</a>
-          <a class="btn btn-secondary" href="/Contact">Partner with us</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer" data-screen-label="EE — Footer">
-    <div class="wrap">
-      <div class="grid">
-        <div>
-          <a href="#" class="logo" onclick="setBrand('ee'); return false;">
-            <img src="/design/images/brand/bow-logo-transparent.png" class="logo-mark" alt="Everything Essential">
-            <span>Everything Essential</span>
-          </a>
-          <p style="margin-top:14px; font-size:14px; max-width: 38ch;">A company building intelligent systems for the essential decisions of daily life.</p>
-        </div>
-        <div>
-          <h4>Company</h4>
-          <ul>
-            <li><a href="/About">About</a></li>
-            <li><a href="/Blog">Blog</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Product</h4>
-          <ul>
-            <li><a href="#" onclick="setBrand('friddy'); return false;">Friddy</a></li>
-            <li><a href="#how" onclick="setBrand('friddy'); return false;">How it works</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Resources</h4>
-          <ul>
-            <li><a href="/Contact">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Legal</h4>
-          <ul>
-            <li><a href="/Privacy">Privacy</a></li>
-            <li><a href="/Privacy-ko">개인정보 처리방침</a></li>
-            <li><a href="/Terms">Terms</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="bottom">
-        <span>© 2026 Everything Essential. All rights reserved.</span>
-        <span style="font-family: var(--mono);">v0.1 — Concept</span>
-      </div>
-    </div>
-  </footer>
-</main>
-
-<!-- ============================================================
-     Friddy View
-     ============================================================ -->
-<main id="view-friddy" class="view" data-screen-label="Friddy — Home">
-
-  <!-- HERO -->
-  <section class="fr-hero" data-screen-label="Friddy — Hero">
-    <div class="wrap">
-      <div class="grid">
-        <div>
-          <div class="meta">
-            <span class="pill">Friddy</span>
-            <span class="by">A product by Everything Essential</span>
-          </div>
-          <h1>Smart food, less waste, calmer kitchens.</h1>
-          <p class="lead">Friddy is a food operating system for the modern household. It connects what you buy, what's in your kitchen, what's about to expire, and what to cook — into one calm, joined-up loop.</p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="https://apps.apple.com/kr/app/friddy/id6768114689?l=en-GB" target="_blank" rel="noopener">
-              Download on the App Store
-              <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h10M11 6l4 4-4 4"/></svg>
-            </a>
-            <a class="btn btn-secondary" href="#how">See how it works</a>
-          </div>
-        </div>
-
-        <!-- iPhone 16 Pro with real Friddy screenshots: one feature per button -->
-        <div>
-          <div class="iphone" aria-hidden="true">
-            <div class="iphone-screen">
-              <img id="phoneShot" src="/design/images/product/friddy-room.png" alt="Friddy: decorating your friend's room">
-            </div>
-          </div>
-          <div class="screen-picker" role="tablist" aria-label="Preview Friddy features">
-            <button type="button" aria-pressed="true"  data-src="/design/images/product/friddy-room.png"            onclick="setShot(this)">Friddy Room</button>
-            <button type="button" aria-pressed="false" data-src="/design/images/product/friddy-deals.png"           onclick="setShot(this)">Deal finder</button>
-            <button type="button" aria-pressed="false" data-src="/design/images/product/friddy-recipe-analyzer.png" onclick="setShot(this)">Recipe analyzer</button>
-            <button type="button" aria-pressed="false" data-src="/design/images/product/friddy-expiry.png"          onclick="setShot(this)">Expiry finder</button>
-            <button type="button" aria-pressed="false" data-src="/design/images/product/friddy-ai-insights.png"     onclick="setShot(this)">AI insights</button>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- PRODUCT LOOP -->
-  <section id="how" class="fr-loop" data-screen-label="Friddy — Product loop">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="col-title">
-          <span class="eyebrow">How it works</span>
-          <h2>One loop, end to end — from grocery to leftover.</h2>
-        </div>
-        <p class="lead">Most apps cover one stage of the kitchen. Friddy covers the whole arc, so each step makes the next one smarter. The fridge tells the list; the list tells the recipes; the recipes feed the next shop.</p>
-      </div>
-
+  <!-- ============================================================
+       How it works
+       ============================================================ -->
+  <section class="loop" id="how">
+    <div class="loop-card" data-nav-dark>
       <div class="loop-grid">
-        <article class="step">
-          <span class="n">01</span>
-          <div class="ic">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-2 12H6L4 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
-          </div>
-          <h4>Grocery planning</h4>
-          <p>Plan the week using what you actually have, eat, and like.</p>
-        </article>
-        <article class="step">
-          <span class="n">02</span>
-          <div class="ic">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h6M8 17h4"/></svg>
-          </div>
-          <h4>Smart shopping list</h4>
-          <p>A single list that knows your kitchen, budget, and routine.</p>
-        </article>
-        <article class="step">
-          <span class="n">03</span>
-          <div class="ic">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13l2 4h3v8H3z"/><circle cx="8" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>
-          </div>
-          <h4>Purchase confirmation</h4>
-          <p>Scan a receipt or add manually — Friddy updates your inventory automatically.</p>
-        </article>
-        <article class="step">
-          <span class="n">04</span>
-          <div class="ic">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v6a6 6 0 1 1-12 0V4z"/><path d="M9 4v3M15 4v3"/></svg>
-          </div>
-          <h4>Inventory update</h4>
-          <p>Your inventory updates itself as you buy and use items.</p>
-        </article>
-        <article class="step">
-          <span class="n">05</span>
-          <div class="ic">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l3 2M10 3h4"/></svg>
-          </div>
-          <h4>Expiry tracking</h4>
-          <p>Nothing forgotten at the back of the shelf.</p>
-        </article>
-        <article class="step">
-          <span class="n">06</span>
-          <div class="ic">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v3H4z"/><path d="M6 9v10h12V9"/><path d="M9 13h6"/></svg>
-          </div>
-          <h4>Recipe recommendations</h4>
-          <p>Cook from what's in front of you, not what's online.</p>
-        </article>
-        <article class="step">
-          <span class="n">07</span>
-          <div class="ic">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 16-5l2-2v6h-6l2-2A6 6 0 0 0 6 12"/><path d="M21 12a9 9 0 0 1-16 5l-2 2v-6h6l-2 2A6 6 0 0 0 18 12"/></svg>
-          </div>
-          <h4>Price comparison</h4>
-          <p>AI tells you if now&rsquo;s the right time to buy. Check Coupang prices and purchase directly.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- UI MOCKUPS -->
-  <section class="fr-mocks" data-screen-label="Friddy — UI mockups">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="col-title">
-          <span class="eyebrow">Inside Friddy</span>
-          <h2>One product, six everyday surfaces.</h2>
+        <div class="orbit reveal" aria-hidden="true">
+          <div class="track"></div>
+          <div class="runner"></div>
+          <div class="core"><b>Friddy</b><span>one loop</span></div>
+          <div class="stop" style="--i:0"><span>🗒️ Plan</span></div>
+          <div class="stop" style="--i:1"><span>🛒 List</span></div>
+          <div class="stop" style="--i:2"><span>🧾 Buy</span></div>
+          <div class="stop" style="--i:3"><span>📦 Stock</span></div>
+          <div class="stop" style="--i:4"><span>⏰ Expiry</span></div>
+          <div class="stop" style="--i:5"><span>🍳 Cook</span></div>
+          <div class="stop" style="--i:6"><span>🏷️ Price</span></div>
         </div>
-        <p class="lead">A small tour of the screens that hold the loop together. Each surface is simple on its own — together, they make the kitchen think for itself.</p>
-      </div>
-
-      <div class="grid">
-        <!-- 1. Smart grocery list -->
-        <article class="mock span-2">
-          <span class="label">01 · Smart grocery list</span>
-          <h4>Build your list, skip the duplicates.</h4>
-          <p class="desc">Build your shopping list, prevent duplicate purchases, and compare Coupang prices.</p>
-          <div class="mock-list">
-            <div class="item">
-              <span class="left">
-                <span class="sq"></span>
-                <span class="name">Olive oil</span>
-              </span>
-              <span class="right">low · 1 left</span>
-            </div>
-            <div class="item">
-              <span class="left">
-                <span class="sq"></span>
-                <span class="name">Oat milk</span>
-              </span>
-              <span class="right">routine · weekly</span>
-            </div>
-            <div class="item done">
-              <span class="left">
-                <span class="sq">
-                  <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-6"/></svg>
-                </span>
-                <span class="name">Cherry tomatoes</span>
-              </span>
-              <span class="right">added</span>
-            </div>
-            <div class="item flag">
-              <span class="left">
-                <span class="sq"></span>
-                <span class="name">Free-range eggs</span>
-              </span>
-              <span class="right">price ↑ 8%</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- 2. Inventory -->
-        <article class="mock span-2">
-          <span class="label">02 · Kitchen inventory</span>
-          <h4>Sorted by status or category.</h4>
-          <p class="desc">Manage ingredients by status (expired / expiring / fresh) or category — quantity and freshness at a glance.</p>
-          <div class="inv">
-            <div class="cell"><div class="ph"></div><span class="name">Whole milk</span><span class="qty">1.5L · 4d left</span><div class="bar"><span style="width:60%"></span></div></div>
-            <div class="cell low"><div class="ph"></div><span class="name">Spinach</span><span class="qty">90g · 2d left</span><div class="bar"><span style="width:25%"></span></div></div>
-            <div class="cell"><div class="ph"></div><span class="name">Greek yogurt</span><span class="qty">500g · 6d left</span><div class="bar"><span style="width:75%"></span></div></div>
-            <div class="cell"><div class="ph"></div><span class="name">Pasta</span><span class="qty">500g · grains</span><div class="bar"><span style="width:90%"></span></div></div>
-            <div class="cell low"><div class="ph"></div><span class="name">Eggs</span><span class="qty">2 left · low</span><div class="bar"><span style="width:20%"></span></div></div>
-            <div class="cell"><div class="ph"></div><span class="name">Peas</span><span class="qty">300g · veg</span><div class="bar"><span style="width:80%"></span></div></div>
-          </div>
-        </article>
-
-        <!-- 3. Expiry alert -->
-        <article class="mock span-2">
-          <span class="label">03 · Expiry alert</span>
-          <h4>A gentle nudge, not a notification flood.</h4>
-          <p class="desc">Friddy quietly suggests what to use, when — paired with a recipe that fits.</p>
-          <div class="expiry">
-            <div class="head">
-              <div class="ic">
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-              </div>
-              <span class="title">Use soon</span>
-            </div>
-            <div class="body">
-              Your <strong>spinach</strong> &amp; <strong>greek yogurt</strong> are best used in the next 48 hours. Friddy suggests <strong>green shakshuka</strong> for dinner tonight.
-            </div>
-            <div class="actions">
-              <button class="primary">Cook this</button>
-              <button class="ghost">Save for tomorrow</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- 4. Recipe card -->
-        <article class="mock span-2">
-          <span class="label">04 · Recipe recommendation</span>
-          <h4>Cook from what's in front of you.</h4>
-          <p class="desc">Every suggestion is grounded in your inventory and the next two days of expiry.</p>
-          <div class="recipe">
-            <div class="img">
-              <span class="tag">From your fridge</span>
-              <span class="ph">[ food photo ]</span>
-            </div>
-            <div class="body">
-              <span class="title">Green shakshuka with feta</span>
-              <div class="ings">
-                <span>Spinach</span><span>Eggs</span><span>Yogurt</span><span>Onion</span><span>Feta</span>
-              </div>
-              <div class="meta"><span>25 MIN</span><span>·</span><span>4 SERVES</span><span>·</span><span>USES 5 OF 6</span></div>
-            </div>
-          </div>
-        </article>
-
-        <!-- 5. AI Price Insights -->
-        <article class="mock span-2">
-          <span class="label">05 · AI Price Insights</span>
-          <h4>Buy now, or wait?</h4>
-          <p class="desc">For items on your list, Friddy checks current Coupang prices and tells you whether it's a good time to buy — with a direct purchase link.</p>
-          <div class="reorder">
-            <div class="top">
-              <span class="label" style="color: var(--fr-papaya);">PRICE CHECK · COUPANG</span>
-              <span class="price">$3.20</span>
-            </div>
-            <div class="item-row">
-              <div class="ph"></div>
-              <div style="flex:1;">
-                <div class="name">Olive oil · 500ml</div>
-                <div class="qty">12% below your average — good time to buy</div>
-              </div>
-            </div>
-            <div class="item-row">
-              <div class="ph"></div>
-              <div style="flex:1;">
-                <div class="name">Oat milk · 2 ctn</div>
-                <div class="qty">near recent high — consider waiting</div>
-              </div>
-            </div>
-            <div class="btn-confirm">Buy on Coupang</div>
-          </div>
-        </article>
-
-        <!-- 6. Budget -->
-        <article class="mock span-2">
-          <span class="label">06 · Budget &amp; savings</span>
-          <h4>What you spent, what you saved.</h4>
-          <p class="desc">A clear monthly view of grocery spend and the waste avoided — in money, not guilt.</p>
-          <div class="budget">
-            <div class="big">$312<span class="small">/ $450 this month</span></div>
-            <div class="ring"><span style="width:69%"></span></div>
-            <div class="legend"><span>WEEK 3 OF 4</span><span>69% USED</span></div>
-            <div class="breakdown">
-              <div class="b"><span class="l">Saved vs. last month</span><span class="v">$48</span></div>
-              <div class="b delta"><span class="l">Waste avoided</span><span class="v">$22</span></div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHY IT MATTERS -->
-  <section class="fr-why" data-screen-label="Friddy — Why it matters">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="col-title">
-          <span class="eyebrow">Why it matters</span>
-          <h2>Small, daily decisions add up — in money, in time, and in waste.</h2>
-        </div>
-        <p class="lead">Friddy isn't a productivity tool. It's a quiet system that does the bookkeeping behind food, so households can spend less, waste less, and decide faster — without thinking about it.</p>
-      </div>
-
-      <div class="grid">
-        <article class="card">
-          <span class="eyebrow" style="color: var(--fr-sage);">Less waste</span>
-          <h4>Less food forgotten at the back of the shelf.</h4>
-          <p>Friddy aligns shopping, inventory, and recipe suggestions around what's already at home — so more of what you buy actually gets eaten.</p>
-        </article>
-        <article class="card">
-          <span class="eyebrow" style="color: var(--fr-sage);">Lower spend</span>
-          <h4>Fewer duplicate buys, clearer budgets.</h4>
-          <p>Smarter lists and a clear monthly view help households avoid double-buying and keep grocery spending in check.</p>
-        </article>
-        <article class="card">
-          <span class="eyebrow" style="color: var(--fr-sage);">Faster decisions</span>
-          <h4>No more 7&nbsp;p.m. &ldquo;what&rsquo;s for dinner?&rdquo;</h4>
-          <p>The kitchen already has an answer based on what&rsquo;s fresh and in stock, so weekly planning takes less time.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="fr-cta-outer" data-screen-label="Friddy — CTA">
-    <div class="wrap" id="app-store" style="padding:0;">
-      <div class="fr-cta">
-        <div>
-          <span class="eyebrow" style="color: var(--fr-papaya);">Live on iOS · Korea</span>
-          <h2 style="margin-top:14px;">Friddy is on the App Store today.</h2>
-          <p>The first 40 households across Seoul and Toronto are already using Friddy. Download the iOS app to start cooking from what's in front of you.</p>
-        </div>
-        <div class="actions">
-          <a class="btn btn-primary" href="https://apps.apple.com/kr/app/friddy/id6768114689?l=en-GB" target="_blank" rel="noopener">Download on the App Store</a>
-          <a class="btn btn-secondary" href="#how">See how it works</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer" data-screen-label="Friddy — Footer">
-    <div class="wrap">
-      <div class="grid">
-        <div>
-          <a href="#" class="logo" onclick="setBrand('ee'); return false;">
-            <img src="/design/images/brand/bow-logo-transparent.png" class="logo-mark" alt="Everything Essential">
-            <span>Friddy <span class="small" style="color: var(--fr-sage); font-weight:500;">by Everything Essential</span></span>
+        <div class="loop-copy">
+          <p class="label reveal">How it works</p>
+          <h2 class="reveal" style="--d:.08s">One loop, from grocery to leftover — each step makes the next one smarter</h2>
+          <p class="sub reveal" style="--d:.16s">Most apps cover one stage of the kitchen. Friddy covers the whole arc: the fridge tells the list, the list tells the recipes, and the recipes feed the next shop.</p>
+          <a class="more reveal" style="--d:.24s" href="/blog-why-friddy">
+            Why we built Friddy
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5l5 5-5 5"/></svg>
           </a>
-          <p style="margin-top:14px; font-size:14px; max-width: 38ch;">A smart food operating system for the modern household. Cook more, waste less, spend smarter.</p>
         </div>
-        <div>
-          <h4>Product</h4>
-          <ul>
-            <li><a href="#how">How it works</a></li>
-            <li><a href="#">Features</a></li>
-            <li><a href="https://apps.apple.com/kr/app/friddy/id6768114689?l=en-GB" target="_blank" rel="noopener">Download iOS</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Company</h4>
-          <ul>
-            <li><a href="#" onclick="setBrand('ee'); return false;">Everything Essential</a></li>
-            <li><a href="/About">About</a></li>
-            <li><a href="/Blog">Blog</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Contact</h4>
-          <ul>
-            <li><a href="mailto:ee.friddy@gmail.com">ee.friddy@gmail.com</a></li>
-            <li><a href="/Contact">Contact us</a></li>
-            <li><a href="/Contact">Partner with us</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Legal</h4>
-          <ul>
-            <li><a href="/Privacy">Privacy</a></li>
-            <li><a href="/Privacy-ko">개인정보 처리방침</a></li>
-            <li><a href="/Terms">Terms</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="bottom">
-        <span>© 2026 Everything Essential. All rights reserved.</span>
-        <span style="font-family: var(--mono);">Friddy v0.1 — Concept</span>
       </div>
     </div>
-  </footer>
+  </section>
+
+  <!-- ============================================================
+       Principles + FAQ
+       ============================================================ -->
+  <section class="trust" id="what">
+    <div class="trust-fade" aria-hidden="true"></div>
+    <div class="trust-body" data-nav-dark>
+      <div class="wrap trust-head">
+        <img class="trust-mark reveal" src="/design/images/brand/bow-logo-transparent.png" alt="">
+        <h2 class="h2 reveal" style="--d:.08s">Calm, connected, and careful —<br> the way we build everything</h2>
+        <p class="sub reveal" style="--d:.16s">Three principles behind every product we make, starting with Friddy.</p>
+        <div class="btn-row reveal" style="--d:.24s">
+          <a class="pill pill-light" href="/blog-essential-thesis">Read our thesis</a>
+          <a class="pill pill-ghost" href="/About">About us</a>
+          <a class="pill pill-ghost" href="/Privacy">Privacy</a>
+        </div>
+      </div>
+
+      <div class="tiles">
+        <!-- Calm by default: a dial turned low -->
+        <a class="tile reveal" href="/blog-calm-by-default">
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <defs>
+                <linearGradient id="dialRim" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#FAFAFC"/><stop offset=".3" stop-color="#A4A4AB"/><stop offset=".52" stop-color="#EDEDF1"/><stop offset=".78" stop-color="#5B5B63"/><stop offset="1" stop-color="#C4C4CA"/>
+                </linearGradient>
+                <linearGradient id="dialFace" x1="1" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#D9D9DE"/><stop offset=".45" stop-color="#8A8A92"/><stop offset="1" stop-color="#3F3F46"/>
+                </linearGradient>
+                <radialGradient id="dialShine" cx=".35" cy=".3" r=".6">
+                  <stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <g stroke-linecap="round" stroke-width="5">
+                <line x1="100" y1="14" x2="100" y2="26" stroke="#C7E3F5" transform="rotate(-135 100 100)"/>
+                <line x1="100" y1="14" x2="100" y2="26" stroke="#C7E3F5" transform="rotate(-108 100 100)"/>
+                <line x1="100" y1="14" x2="100" y2="26" stroke="#C7E3F5" transform="rotate(-81 100 100)"/>
+                <line x1="100" y1="14" x2="100" y2="26" stroke="#3A3A3E" transform="rotate(-54 100 100)"/>
+                <line x1="100" y1="14" x2="100" y2="26" stroke="#3A3A3E" transform="rotate(-27 100 100)"/>
+                <line x1="100" y1="14" x2="100" y2="26" stroke="#3A3A3E"/>
+                <line x1="100" y1="14" x2="100" y2="26" stroke="#3A3A3E" transform="rotate(27 100 100)"/>
+                <line x1="100" y1="14" x2="100" y2="26" stroke="#3A3A3E" transform="rotate(54 100 100)"/>
+                <line x1="100" y1="14" x2="100" y2="26" stroke="#3A3A3E" transform="rotate(81 100 100)"/>
+                <line x1="100" y1="14" x2="100" y2="26" stroke="#3A3A3E" transform="rotate(108 100 100)"/>
+                <line x1="100" y1="14" x2="100" y2="26" stroke="#3A3A3E" transform="rotate(135 100 100)"/>
+              </g>
+              <circle cx="100" cy="100" r="62" fill="url(#dialRim)"/>
+              <circle cx="100" cy="100" r="51" fill="url(#dialFace)"/>
+              <circle cx="100" cy="100" r="51" fill="url(#dialShine)"/>
+              <circle cx="100" cy="100" r="61.5" fill="none" stroke="#fff" stroke-opacity=".5"/>
+              <rect x="96" y="54" width="8" height="22" rx="4" fill="#C7E3F5" transform="rotate(-81 100 100)"/>
+            </svg>
+          </div>
+          <div class="tile-foot">
+            <div><span class="tile-label">Calm by default</span><span class="tile-title">Asks for less of your attention</span></div>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L14 6M7 6h7v7"/></svg>
+          </div>
+        </a>
+
+        <!-- Connected, not cluttered: three linked rings -->
+        <a class="tile reveal" style="--d:.08s" href="/blog-essential-thesis">
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <defs>
+                <linearGradient id="ringA" gradientUnits="userSpaceOnUse" x1="30" y1="30" x2="170" y2="170">
+                  <stop offset="0" stop-color="#FAFAFC"/><stop offset=".28" stop-color="#9C9CA3"/><stop offset=".5" stop-color="#EDEDF1"/><stop offset=".74" stop-color="#55555D"/><stop offset="1" stop-color="#C9C9CF"/>
+                </linearGradient>
+                <linearGradient id="ringB" gradientUnits="userSpaceOnUse" x1="170" y1="30" x2="30" y2="170">
+                  <stop offset="0" stop-color="#E4F1FB"/><stop offset=".3" stop-color="#5F86D6"/><stop offset=".55" stop-color="#C7E3F5"/><stop offset=".8" stop-color="#274490"/><stop offset="1" stop-color="#8FB2E6"/>
+                </linearGradient>
+              </defs>
+              <g fill="none" stroke-width="13">
+                <circle cx="76" cy="82" r="40" stroke="url(#ringA)"/>
+                <circle cx="100" cy="124" r="40" stroke="url(#ringA)"/>
+                <circle cx="124" cy="82" r="40" stroke="url(#ringB)"/>
+                <path d="M76 42 A40 40 0 0 1 112.5 65" stroke="url(#ringA)"/>
+              </g>
+              <g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1">
+                <circle cx="76" cy="82" r="46.5"/><circle cx="124" cy="82" r="46.5"/><circle cx="100" cy="124" r="46.5"/>
+              </g>
+            </svg>
+          </div>
+          <div class="tile-foot">
+            <div><span class="tile-label">Connected, not cluttered</span><span class="tile-title">Your whole kitchen as one system</span></div>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L14 6M7 6h7v7"/></svg>
+          </div>
+        </a>
+
+        <!-- Trustworthy intelligence: a shield with a check -->
+        <a class="tile reveal" style="--d:.16s" href="/Privacy">
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <defs>
+                <linearGradient id="shieldRim" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#FAFAFC"/><stop offset=".3" stop-color="#A2A2A9"/><stop offset=".52" stop-color="#EFEFF3"/><stop offset=".8" stop-color="#55555D"/><stop offset="1" stop-color="#BDBDC3"/>
+                </linearGradient>
+                <linearGradient id="shieldFace" x1="1" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#CFCFD5"/><stop offset=".5" stop-color="#7C7C84"/><stop offset="1" stop-color="#36363C"/>
+                </linearGradient>
+              </defs>
+              <path d="M100 24 L160 46 V98 C160 138 134 164 100 178 C66 164 40 138 40 98 V46 Z" fill="url(#shieldRim)"/>
+              <path d="M100 38 L148 56 V98 C148 130 128 151 100 163 C72 151 52 130 52 98 V56 Z" fill="url(#shieldFace)"/>
+              <path d="M100 38 L148 56 V80 C120 74 90 60 72 46 Z" fill="#fff" fill-opacity=".14"/>
+              <path d="M76 101 L93 118 L126 84" fill="none" stroke="#C7E3F5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="tile-foot">
+            <div><span class="tile-label">Trustworthy intelligence</span><span class="tile-title">Defaults you can see and override</span></div>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L14 6M7 6h7v7"/></svg>
+          </div>
+        </a>
+      </div>
+
+      <div class="wrap faq" id="faq">
+        <div class="faq-head reveal">
+          <h2>Frequently asked questions</h2>
+          <a href="/Contact">Ask us anything
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5l5 5-5 5"/></svg>
+          </a>
+        </div>
+
+        <details>
+          <summary>What is Friddy?<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5l5 5-5 5"/></svg></summary>
+          <div class="answer">
+            <p>Friddy is an AI kitchen, grocery and food-planning app made by Everything Essential. It keeps track of what's in your kitchen and when it expires, suggests what to cook from what you already have, and helps you decide what to buy and where.</p>
+            <div class="links"><a href="#how">How it works <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5l5 5-5 5"/></svg></a><a href="/blog-why-friddy">Why we built Friddy <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5l5 5-5 5"/></svg></a></div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Which AI does Friddy use?<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5l5 5-5 5"/></svg></summary>
+          <div class="answer">
+            <p>Friddy uses Anthropic's Claude for recipe link analysis, expiry prediction, price insights and AI insights, and Google's Gemini for receipt and fridge photo analysis, voice input and Flyer Deals' lowest-price search. Its suggestions are there to help — always check labels, allergens and expiry dates yourself.</p>
+            <div class="links"><a href="/Privacy">Privacy policy <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5l5 5-5 5"/></svg></a></div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Does Friddy see my card number?<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5l5 5-5 5"/></svg></summary>
+          <div class="answer">
+            <p>No. Coin purchases are handled by the app store, so we don't receive your card number or other payment details.</p>
+            <div class="links"><a href="/Privacy">Privacy policy <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5l5 5-5 5"/></svg></a><a href="/Terms">Terms <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5l5 5-5 5"/></svg></a></div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Can I delete my data?<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5l5 5-5 5"/></svg></summary>
+          <div class="answer">
+            <p>Yes. Deleting your account deletes your account information, inventory, shopping data and photos. A few records, such as coin purchase records, are kept longer where the law requires; the privacy policy lists each one and for how long.</p>
+            <div class="links"><a href="/Privacy">Privacy policy <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5l5 5-5 5"/></svg></a><a href="/Privacy-ko">개인정보 처리방침 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5l5 5-5 5"/></svg></a></div>
+          </div>
+        </details>
+
+        <details>
+          <summary>I'd like to work with Everything Essential.<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5l5 5-5 5"/></svg></summary>
+          <div class="answer">
+            <p>We'd love to hear from investors, distribution partners and collaborators working on food, household intelligence or everyday consumer software.</p>
+            <div class="links"><a href="/Contact">Partner with us <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5l5 5-5 5"/></svg></a><a href="/About">Meet the team <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5l5 5-5 5"/></svg></a></div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
 </main>
+
+<!-- ============================================================
+     Sky — closing call and footer
+     ============================================================ -->
+<footer class="sky" id="contact">
+  <span class="anchor" id="app-store"></span>
+  <div class="clouds" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>
+  <div class="sky-cta">
+    <h2 class="h2 reveal">Start cooking from<br> what's already in your fridge</h2>
+    <a class="pill reveal" style="--d:.1s" href="https://apps.apple.com/kr/app/friddy/id6768114689?l=en-GB" target="_blank" rel="noopener">Download Friddy</a>
+  </div>
+  <div class="foot">
+    <div class="foot-brand">
+      <img src="/design/images/brand/bow-logo-transparent.png" alt="Everything Essential">
+      <p>© 2026 Everything Essential</p>
+      <a href="mailto:ee.friddy@gmail.com">ee.friddy@gmail.com</a>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <ul>
+        <li><a href="/About">About</a></li>
+        <li><a href="/Blog">Blog</a></li>
+        <li><a href="/Contact">Contact</a></li>
+        <li><a href="/Contact">Partner with us</a></li>
+      </ul>
+      <ul>
+        <li><a href="/Privacy">Privacy</a></li>
+        <li><a href="/Privacy-ko">개인정보 처리방침</a></li>
+        <li><a href="/Terms">Terms</a></li>
+        <li><a href="/Terms-ko">이용약관</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
 
 <script>
-function setBrand(brand) {
-  document.body.setAttribute('data-brand', brand);
-  // Toggle views
-  document.querySelectorAll('.view').forEach(v => {
-    v.setAttribute('data-active', v.id === 'view-' + brand ? 'true' : 'false');
-  });
-  // Toggle aria-selected on the brand-toggle buttons
-  document.querySelectorAll('.brand-toggle button').forEach(b => {
-    b.setAttribute('aria-selected', b.dataset.brand === brand ? 'true' : 'false');
-  });
-  // Sync mobile brand-row buttons
-  document.querySelectorAll('.mobile-nav .brand-row button').forEach(b => {
-    b.setAttribute('aria-selected', b.dataset.brand === brand ? 'true' : 'false');
-  });
-  // Update logo for the active brand
-  const mark = document.getElementById('logoMark');
-  const text = document.getElementById('logoText');
-  if (brand === 'friddy') {
-    text.innerHTML = 'Friddy <span class="small" style="color: var(--fr-sage); font-weight:500;">by Everything Essential</span>';
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Nav: blur once scrolled, white text over dark sheets */
+  const nav = document.getElementById('nav');
+  const darks = [...document.querySelectorAll('[data-nav-dark]')];
+  let ticking = false;
+  const paint = () => {
+    ticking = false;
+    const y = nav.offsetHeight / 2;
+    nav.classList.toggle('scrolled', window.scrollY > 8);
+    nav.classList.toggle('on-dark', darks.some(el => {
+      const r = el.getBoundingClientRect();
+      return r.top <= y && r.bottom >= y;
+    }));
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+  addEventListener('resize', paint);
+  paint();
+
+  /* Mobile menu */
+  const menuBtn = nav.querySelector('.menu-btn');
+  const setMenu = open => {
+    nav.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+  };
+  menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('menu-open')));
+  nav.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  /* Reveal on scroll */
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
   } else {
-    text.textContent = 'Everything Essential';
+    reveals.forEach(el => el.classList.add('in'));
   }
-  // Scroll to top on switch
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
 
-function setShot(btn) {
-  const img = document.getElementById('phoneShot');
-  if (!img) return;
-  img.style.opacity = '0';
-  setTimeout(() => {
-    img.src = btn.dataset.src;
-    img.style.opacity = '1';
-  }, 150);
-  document.querySelectorAll('.screen-picker button').forEach(b => {
-    b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+  /* Feature chips drive the phone */
+  const chips = [...document.querySelectorAll('.chip')];
+  const row = document.getElementById('chips');
+  const shot = document.getElementById('phoneShot');
+  const caption = document.getElementById('chipCaption');
+  const stage = document.getElementById('stage');
+  let current = 0, timer = null, userChose = false, inView = false, hovering = false;
+
+  // Warm the cache so swaps are instant
+  const preload = () => chips.forEach(c => { const i = new Image(); i.src = c.dataset.src; });
+  ('requestIdleCallback' in window) ? requestIdleCallback(preload) : setTimeout(preload, 1200);
+
+  const centerChip = (chip, smooth) => {
+    const left = chip.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2;
+    row.scrollTo({ left, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  };
+
+  const select = (i, opts = {}) => {
+    if (i === current && !opts.force) return;
+    current = (i + chips.length) % chips.length;
+    const chip = chips[current];
+    chips.forEach(c => {
+      const on = c === chip;
+      c.setAttribute('aria-selected', String(on));
+      c.tabIndex = on ? 0 : -1;
+    });
+    shot.classList.add('out');
+    setTimeout(() => {
+      shot.src = chip.dataset.src;
+      shot.alt = chip.dataset.alt;
+      const show = () => shot.classList.remove('out');
+      shot.decode ? shot.decode().then(show, show) : show();
+    }, reduce ? 0 : 220);
+    caption.textContent = chip.dataset.caption;
+    if (opts.focus) chip.focus({ preventScroll: true });
+    centerChip(chip, true);
+  };
+
+  chips.forEach((chip, i) => chip.addEventListener('click', () => { userChose = true; stop(); select(i); }));
+  row.addEventListener('keydown', e => {
+    const k = e.key;
+    let next = null;
+    if (k === 'ArrowRight') next = current + 1;
+    else if (k === 'ArrowLeft') next = current - 1;
+    else if (k === 'Home') next = 0;
+    else if (k === 'End') next = chips.length - 1;
+    if (next === null) return;
+    e.preventDefault(); userChose = true; stop(); select(next, { focus: true });
   });
-}
 
-function toggleMenu(btn) {
-  const bar = btn.closest('.topbar');
-  const open = bar.classList.toggle('menu-open');
-  btn.setAttribute('aria-expanded', open);
-}
-function closeMenu() {
-  const bar = document.querySelector('.topbar.menu-open');
-  if (bar) {
-    bar.classList.remove('menu-open');
-    const t = bar.querySelector('.menu-toggle');
-    if (t) t.setAttribute('aria-expanded', 'false');
+  // Gentle auto-tour while the phone is on screen
+  const start = () => {
+    if (reduce || userChose || timer || !inView || hovering || document.hidden) return;
+    timer = setInterval(() => select(current + 1), 4200);
+  };
+  const stop = () => { clearInterval(timer); timer = null; };
+  [stage, row].forEach(el => {
+    el.addEventListener('pointerenter', () => { hovering = true; stop(); });
+    el.addEventListener('pointerleave', () => { hovering = false; start(); });
+  });
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; inView ? start() : stop(); }, { threshold: 0.35 }).observe(stage);
   }
-}
+})();
 </script>
 </body>
 </html>
