@@ -26,51 +26,45 @@
 <link rel="apple-touch-icon" href="/design/images/brand/everything-essential-logo-white.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/design/styles/base.css">
 <link rel="stylesheet" href="/design/styles/site.css">
-<style>
-  :root { --sans: "Manrope", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif; }
-  body, .prose p, .prose li, h1, h2, h3, h4, .lead { font-family: "Noto Sans KR", "Manrope", sans-serif; }
-  .prose p, .prose li { line-height: 1.8; }
-  .eyebrow, .crumb, .meta, .toc h4, .table-wrap thead th, .lang-toggle a { font-family: var(--mono); }
-</style>
+<script>document.documentElement.classList.add('js');</script>
+<script src="/design/scripts/site.js" defer></script>
 </head>
 <body data-brand="friddy" data-screen-label="Terms of Service (KO)">
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <a href="/" class="logo">
-      <img src="/design/images/brand/bow-logo-transparent.png" class="logo-mark" alt="Everything Essential">
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="/" class="brand" aria-label="Everything Essential home">
+      <img src="/design/images/brand/bow-logo-transparent.png" alt="">
       <span>Everything Essential</span>
     </a>
-    <div class="brand-toggle">
-      <a href="/" data-brand="ee" aria-selected="false"><span class="dot"></span> Everything Essential</a>
-      <a href="/#friddy" data-brand="friddy" aria-selected="true"><span class="dot"></span> Friddy</a>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#friddy">Friddy</a>
+        <a href="/About">About</a>
+        <a href="/Blog">Blog</a>
+        <a href="/Contact">Contact</a>
+      </nav>
+      <a class="pill" href="https://apps.apple.com/kr/app/friddy/id6768114689?l=en-GB" target="_blank" rel="noopener">Friddy 다운로드</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h16M4 15h16"/></svg>
+        <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </div>
-    <button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false" onclick="toggleMenu(this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-    </button>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="/#what">What we do</a>
-      <a href="/#product">Product</a>
-      <a href="/About">About</a>
-      <a href="/Blog">Blog</a>
-      <a href="/Contact">Contact</a>
-    </nav>
   </div>
-  <nav class="mobile-nav" aria-label="모바일 메뉴">
-    <a href="/#what">What we do</a>
-    <a href="/#product">Product</a>
+  <nav class="menu" id="menu" aria-label="Menu">
+    <a href="/#friddy">Friddy</a>
+    <a href="/#how">How it works</a>
     <a href="/About">About</a>
     <a href="/Blog">Blog</a>
     <a href="/Contact">Contact</a>
-    <div class="brand-row">
-      <a href="/"><span class="dot" style="background:var(--ee-navy)"></span> Everything Essential</a>
-      <a href="/#friddy"><span class="dot" style="background:var(--fr-green)"></span> Friddy</a>
-    </div>
-    <a class="btn btn-primary menu-cta" href="https://apps.apple.com/kr/app/friddy/id6768114689?l=en-GB" target="_blank" rel="noopener">Friddy 다운로드</a>
+    <a class="pill" href="https://apps.apple.com/kr/app/friddy/id6768114689?l=en-GB" target="_blank" rel="noopener">Friddy 다운로드</a>
   </nav>
 </header>
+
+<main class="sheet">
 
 <section class="page-hero">
   <div class="wrap">
@@ -228,35 +222,36 @@
   </div>
 </section>
 
-<footer class="footer">
-  <div class="wrap">
-    <div class="grid">
-      <div>
-        <a href="/" class="logo">
-          <img src="/design/images/brand/bow-logo-transparent.png" class="logo-mark" alt="Everything Essential">
-          <span>Everything Essential</span>
-        </a>
-        <p style="margin-top:14px; font-size:14px; max-width: 36ch;">A company building intelligent systems for the essential decisions of daily life.</p>
-      </div>
-      <div><h4>Company</h4><ul><li><a href="/About">About</a></li><li><a href="/Blog">Blog</a></li></ul></div>
-      <div><h4>Product</h4><ul><li><a href="/#friddy">Friddy</a></li><li><a href="https://apps.apple.com/kr/app/friddy/id6768114689?l=en-GB" target="_blank" rel="noopener">Download iOS</a></li></ul></div>
-      <div><h4>Resources</h4><ul><li><a href="/Contact">Contact</a></li></ul></div>
-      <div><h4>Legal</h4><ul><li><a href="/Privacy">Privacy</a></li><li><a href="/Privacy-ko">개인정보 처리방침</a></li><li><a href="/Terms">Terms</a></li><li><a href="/Terms-ko">이용약관</a></li></ul></div>
+</main>
+
+<footer class="sky">
+  <div class="clouds" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>
+  <div class="sky-cta">
+    <h2 class="reveal">냉장고에 있는 재료로<br> 오늘 요리를 시작하세요</h2>
+    <a class="pill reveal" style="--d:.1s" href="https://apps.apple.com/kr/app/friddy/id6768114689?l=en-GB" target="_blank" rel="noopener">Friddy 다운로드</a>
+  </div>
+  <div class="foot">
+    <div class="foot-brand">
+      <img src="/design/images/brand/bow-logo-transparent.png" alt="Everything Essential">
+      <p>© 2026 Everything Essential</p>
+      <a href="mailto:ee.friddy@gmail.com">ee.friddy@gmail.com</a>
     </div>
-    <div class="bottom">
-      <span>© 2026 Everything Essential. All rights reserved.</span>
-      <span class="links">
-        <a href="/Privacy">Privacy</a>
-        <a href="/Terms">Terms</a>
-        <a href="/Contact">Contact</a>
-      </span>
-    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <ul>
+        <li><a href="/About">About</a></li>
+        <li><a href="/Blog">Blog</a></li>
+        <li><a href="/Contact">Contact</a></li>
+        <li><a href="/Contact">Partner with us</a></li>
+      </ul>
+      <ul>
+        <li><a href="/Privacy">Privacy</a></li>
+        <li><a href="/Privacy-ko">개인정보 처리방침</a></li>
+        <li><a href="/Terms">Terms</a></li>
+        <li><a href="/Terms-ko">이용약관</a></li>
+      </ul>
+    </nav>
   </div>
 </footer>
 
-<script>
-function toggleMenu(btn){var b=btn.closest('.topbar');var o=b.classList.toggle('menu-open');btn.setAttribute('aria-expanded',o);}
-document.addEventListener('click',function(e){var a=e.target.closest('.mobile-nav a');if(a){var b=a.closest('.topbar');if(b)b.classList.remove('menu-open');}});
-</script>
 </body>
 </html>
