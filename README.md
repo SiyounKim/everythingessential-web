@@ -11,7 +11,8 @@ design/
     product/     Optimized Friddy product screenshots
     source/      Original exports and source screenshots
     team/        Team photography
-  styles/        Shared website styles
+  scripts/       site.js (nav, menu, fade-ins, legal contents) and forms.js
+  styles/        base.css (tokens, nav, footer — every page) and site.css (subpages)
 screens/
   blog/          Blog listing and individual posts
   company/       About and contact screens
@@ -21,7 +22,7 @@ scripts/
   dev_server.py  Local server with production-style routes
 ```
 
-Keep deployable screens in `screens/` and visual assets in `design/`. Add new public routes to both `vercel.json` and `scripts/dev_server.py` so production and local preview behavior remain aligned.
+Keep deployable screens in `screens/` and visual assets in `design/`. Every page shares the same nav (`<header class="nav" id="nav">`) and sky footer (`<footer class="sky">`); subpages wrap their content in `<main class="sheet">` so its rounded bottom sits on the footer. Copy the header and footer from an existing subpage when adding a new one. Add new public routes to both `vercel.json` and `scripts/dev_server.py` so production and local preview behavior remain aligned.
 
 ## Local preview
 
